@@ -1,9 +1,12 @@
 {
  "contract_id": "LOYALTYPOINTINC_11_16_2004-EX-10.2-RESELLER AGREEMENT",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "American Express Incentive Services, L.L.C.",
+   "Schoolpop, Inc."
+  ],
+  "quote": "American Express Incentive Services, L.L.C., a Missouri limited liability company (\"AEIS\"), and its Reseller, Schoolpop, Inc., a Delaware corporation (\"Schoolpop\")",
   "_cuad_hint": [
    "Schoolpop",
    "American Express Incentive Services, L.L.C.",
@@ -12,66 +15,70 @@
   ]
  },
  "agreement_date": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "no signing date in text; filename date is the SEC filing date"
  },
  "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2004-08-01",
+  "quote": "This Agreement is effective as of August 1, 2004, (the \"Effective Date\")",
   "_cuad_hint": [
    "This Agreement is effective as of August 1, 2004, (the \"Effective Date\") and shall terminate on July 31, 2009, (the \"Termination Date\") unless earlier terminated or extended as provided for herein."
   ]
  },
  "expiration_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2009-07-31",
+  "quote": "and shall terminate on July 31, 2009, (the \"Termination Date\") unless earlier terminated or extended as provided for herein.",
   "_cuad_hint": [
    "This Agreement is effective as of August 1, 2004, (the \"Effective Date\") and shall terminate on July 31, 2009, (the \"Termination Date\") unless earlier terminated or extended as provided for herein."
-  ]
+  ],
+  "note": "conflict: section 4 of the reseller terms says the agreement remains in force until terminated by notice; first operative clause used"
  },
  "renewal_term": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "Missouri",
+  "quote": "This Agreement shall be subject to and governed by the laws of the State of Missouri, USA.",
   "_cuad_hint": [
    "This Agreement shall be subject to and governed by the laws of the          State of Missouri, USA.",
    "This Agreement shall be deemed to have been made and executed                   in the State of Missouri and any dispute arising thereunder                   shall be resolved in accordance with the laws of the State of                   Missouri, without reference to its rules governing conflicts                   of law."
   ]
  },
  "termination_for_convenience": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
+  "present": true,
+  "value": true,
+  "quote": "This Agreement shall remain in force until terminated by either party by notice given in accordance with paragraph 8, below and in accordance with Section 14(h) of the Agreement.",
+  "_cuad_hint": [],
+  "note": "borderline: 14(d) lists only for-cause termination; section 4 allows termination by notice without stated cause"
  },
  "renewal_notice_period": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "liability_cap": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": true,
+  "quote": "the cumulative liability of the parties to one another ... shall not exceed the lesser of $50,000 or (not including other funding amounts such as the Point value of Cards) or the amount paid by Schoolpop to AEIS for the immediately preceding twelve (12) months",
   "_cuad_hint": [
    "Notwithstanding anything contained herein to the contrary, the                   cumulative liability of the parties to one another for any                   claims, liabilities, losses, damages or expenses, direct or                   indirect, arising out of or related to this Agreement shall                   not exceed the lesser of $50,000 or (not including other                   funding amounts such as the Point value of Cards) or the                   amount paid by Schoolpop to AEIS for the immediately preceding                   twelve (12) months provided, however, that in no event shall                   this limitation of liability apply to any claims, liabilities,                   losses, damages, or expenses, direct or indirect, arising out                   of or related to this Agreement brought by the actions of                   Schoolpop pursuant to paragraphs 4(e), 4(i), 4(k), 4(p), 5(a),                   5(b), 6(b), 7(a), 7(d), 14(d.iii), 9(f) and Sections 2, 3 11,                   12, and 13, and Exhibit 1 of this Agreement. In no event shall\n\n\n\n\n\neither party be liable to the other, under any theory, for                   lost profits, exemplary, punitive, special incidental,                   indirect, or consequential damages."
   ]
  },
  "non_compete": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "exclusive resale right granted to Schoolpop is exclusivity, not a restriction on Schoolpop competing"
  }
 }
