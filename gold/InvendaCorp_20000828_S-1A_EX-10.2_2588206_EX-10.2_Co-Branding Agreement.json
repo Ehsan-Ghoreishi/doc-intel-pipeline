@@ -1,74 +1,77 @@
 {
  "contract_id": "InvendaCorp_20000828_S-1A_EX-10.2_2588206_EX-10.2_Co-Branding Agreement",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "At Home Corporation",
+   "e-centives, Inc."
+  ],
+  "quote": "At Home Corporation (\"Excite@Home\" or \"Excite\"); e-centives, Inc., (\"Application Provider\" or \"e-centives\")",
   "_cuad_hint": [
    "At Home Corporation (\"Excite@Home\" or \"Excite\")",
    "e-centives, Inc., (\"Application Provider\" or \"e-centives\")"
   ]
  },
  "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2000-02-16",
+  "quote": "16th day of February, 2000",
   "_cuad_hint": [
    "16th day of February, 2000"
   ]
  },
  "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2000-02-16",
+  "quote": "16th day of February, 2000",
   "_cuad_hint": [
    "16th day of February, 2000"
   ]
  },
  "expiration_date": {
-  "present": null,
+  "present": true,
   "value": null,
-  "quote": null,
+  "quote": "The term of this Agreement will begin on the Effective Date and will end three (3) years from the date the Co-Branded Application becomes accessible to Excite@Home Members (\"Launch Date\").",
   "_cuad_hint": [
    "The term of this Agreement will begin on the Effective Date and will end      three (3) years from the date the Co-Branded Application becomes      accessible to Excite@Home Members (\"Launch Date\")."
   ]
  },
  "renewal_term": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "California",
+  "quote": "The Agreement will be governed by and construed in accordance with the laws of the State of California",
   "_cuad_hint": [
    "The Agreement will be governed by and construed in         accordance with the laws of the State of California, notwithstanding the         actual state or country of residence or incorporation of Application         Provider."
   ]
  },
  "termination_for_convenience": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "renewal_notice_period": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "liability_cap": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": true,
+  "quote": "Either party's liability for damages shall be limited to the amounts actually paid by the other party.",
   "_cuad_hint": [
    "Except as provided by Sections 19(a)(iii)(2), (a)(iii)(3), (b)(iii)(2) and      (b)(iii)(3):\n\n  a)   Neither party will have liability for any damages other than direct           damages. In no event will either party be liable to the other for any           special, incidental or consequential damages, whether based on breach           of contract, tort (including negligence) or otherwise, whether or not           that party has been advised of the possibility of such damage.\n\n  b)   Either party's liability for damages shall be limited to the amounts           actually paid by the other party."
   ]
  },
  "non_compete": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": [
