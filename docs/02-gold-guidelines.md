@@ -24,3 +24,9 @@ Open decisions to settle before labeling:
    plus a `relative` note, or compute the date when the effective date is known?
 2. Several parties with defined aliases: list legal names only.
 3. A field that appears twice with different values: label the first operative clause.
+
+## Decisions
+1. Relative expiration ("3 years from Effective Date"): present=true, value=null, quote filled.
+2. Parties: full legal names only, no aliases.
+3. Duplicate values: use the first operative clause.
+4. non_compete: true only for a clause that bars a party from competing directly. Advertising limits on named competitors do not count.
