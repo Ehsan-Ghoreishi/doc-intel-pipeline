@@ -1,0 +1,9 @@
+[project]
+name = "docintel"
+version = "0.1.0"
+description = "Contract extraction pipeline: OCR+text vs multimodal, with schema validation and per-field evals on CUAD"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
