@@ -1,0 +1,80 @@
+{
+ "contract_id": "IMPCOTECHNOLOGIESINC_04_15_2003-EX-10.65-JOINT VENTURE AGREEMENT",
+ "parties": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "'IMPCO', which terms shall unless repugnant to the subject or context mean and include its successors and permitted assigns",
+   "'MINDA', which terms shall unless repugnant to the subject or context mean and include his heirs, executors, administrators or successors and permitted assigns",
+   "'MIL', which terms shall unless repugnant to the subject or context mean and include its successors and permitted assigns",
+   "IMPCO Technologies Inc.",
+   "Mr. Nirmal K. MINDA",
+   "MINDA INDUSTRIES LIMITED"
+  ]
+ },
+ "agreement_date": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "18th day of May, 2001"
+  ]
+ },
+ "effective_date": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "This Agreement shall become effective on the date of execution and shall continue in force and effect for an indefinite term thereafter unless terminated pursuant to the provisions of Article 16 or by all the Parties in writing."
+  ]
+ },
+ "expiration_date": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "This Agreement shall become effective on the date of execution and shall continue in force and effect for an indefinite term thereafter unless terminated pursuant to the provisions of Article 16 or by all the Parties in writing."
+  ]
+ },
+ "renewal_term": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": []
+ },
+ "governing_law": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "his Agreement shall be governed by and construed in accordance with the laws of India and the Delhi Courts shall have exclusive jurisdiction over any legal proceedings in respect of this Agreement."
+  ]
+ },
+ "termination_for_convenience": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": []
+ },
+ "renewal_notice_period": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": []
+ },
+ "liability_cap": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": []
+ },
+ "non_compete": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "MINDA/MIL, since it will have access to the Technical Know-How which it would not have had otherwise, expressly agree that:\n\n\n\n(a)   during the term of the Agreement, and thereafter for a period of five (5) years after the termination of the Agreement (such termination being termination by IMPCO due to default by MINDA/MIL), MIL/MINDA shall not, directly or indirectly, either alone or collectively or through any of its associates, affiliates, including subsidiaries or any entity owned or controlled by it enter into another joint venture agreement or marketing/distribution agreement with any company or persons in respect   15\n\n\n\n\n\n  of the marketing and sale of goods similar to the Products in the Territory. by using the Technical Know-How"
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "contract_id": "InvendaCorp_20000828_S-1A_EX-10.2_2588206_EX-10.2_Co-Branding Agreement",
+ "parties": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "At Home Corporation (\"Excite@Home\" or \"Excite\")",
+   "e-centives, Inc., (\"Application Provider\" or \"e-centives\")"
+  ]
+ },
+ "agreement_date": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "16th day of February, 2000"
+  ]
+ },
+ "effective_date": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "16th day of February, 2000"
+  ]
+ },
+ "expiration_date": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "The term of this Agreement will begin on the Effective Date and will end      three (3) years from the date the Co-Branded Application becomes      accessible to Excite@Home Members (\"Launch Date\")."
+  ]
+ },
+ "renewal_term": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": []
+ },
+ "governing_law": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "The Agreement will be governed by and construed in         accordance with the laws of the State of California, notwithstanding the         actual state or country of residence or incorporation of Application         Provider."
+  ]
+ },
+ "termination_for_convenience": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": []
+ },
+ "renewal_notice_period": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": []
+ },
+ "liability_cap": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "Except as provided by Sections 19(a)(iii)(2), (a)(iii)(3), (b)(iii)(2) and      (b)(iii)(3):\n\n  a)   Neither party will have liability for any damages other than direct           damages. In no event will either party be liable to the other for any           special, incidental or consequential damages, whether based on breach           of contract, tort (including negligence) or otherwise, whether or not           that party has been advised of the possibility of such damage.\n\n  b)   Either party's liability for damages shall be limited to the amounts           actually paid by the other party."
+  ]
+ },
+ "non_compete": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "Within three      business days of receiving Application Provider's written update,      Excite@Home will remove any advertising from Application Provider's listed      competitors displayed on the Co-Branded Pages.",
+   "Application Provider will not serve advertising on the Co-Branded      Application for any \"Excite@Home Named Competitor,\" as specified in      EXHIBIT E.",
+   "Excite@Home will not serve advertising on the Co-Branded Application for      any \"Application Provider Named Competitor,\" as specified in EXHIBIT E.",
+   "Excite@Home may designate no more than 10 companies as Named      Competitors.",
+   "Excite@Home shall not promote competing services in such contact                or otherwise discourage Program Members from continuing to use                the e-centives service as provided directly by e-centives.",
+   "Furthermore, Excite@Home may not             sell, disclose, transfer, rent, or license Shopping Category Data or             Superset Data to Data Restricted Named Companies as specified in             EXHIBIT I.",
+   "In no event may either party sell, disclose, transfer, rent, or             license Payment-Eligible User Data to the other party's Named             Competitors as listed in EXHIBIT E.",
+   "Excite@Home shall not offer any Excite-branded or Excite-co-branded         service during the Term of this Agreement that is substantially similar         in functionally to the Co-Branded Application.",
+   "Within three business days of      receiving Excite@Home's written update, Application Provider will remove      any advertising from Excite@Home's listed competitors displayed on the      Co-Branded Pages.",
+   "Subject to the terms and conditions of this Agreement,           Application Provider hereby grants to Excite@Home a royalty-free,           non-exclusive, worldwide license to use, reproduce, distribute,           transmit and publicly display the e-centives Content in accordance           with this Agreement and to sub-license the Application Content to           Excite@Home's wholly-owned subsidiaries or to joint ventures in which           Excite@Home participates for the sole purpose of using, reproducing,           distributing, transmitting and publicly displaying the e-centives           Content in accordance with this Agreement, provided that no such           sublicensing shall be to Application Provider Named Competitors.",
+   "Competitors. Not more than once per quarter, Excite@Home may update the      list of Excite@Home Named Competitors, but may not add to the list any      company with which e-centives has a material existing relationship as of      the Effective Date of this Agreement.",
+   "Not more than once per quarter, Application Provider may             update the list of Application Provider Data Restricted Named             Companies shown in EXHIBIT I, so long as such list shall not exceed             twenty-five (25) companies."
+  ]
+ }
+}

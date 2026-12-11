@@ -1,0 +1,80 @@
+{
+ "contract_id": "LEGACYTECHNOLOGYHOLDINGS,INC_12_09_2005-EX-10.2-DISTRIBUTOR AGREEMENT",
+ "parties": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "SIERRA",
+   "ENVISION",
+   "Sierra Mountain Minerals, Inc.",
+   "LifeUSA/  Envision  Health,  Inc."
+  ]
+ },
+ "agreement_date": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "Dec. 8, 2005"
+  ]
+ },
+ "effective_date": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "Dec. 8, 2005"
+  ]
+ },
+ "expiration_date": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "The  term of this  Agreement  shall  be two (2)  years  from the          Effective  Date with  automatic  annual  renewals  thereafter  provided          either  party does not provide  sixty (60) days  notice of  termination          prior to the renewal date or the Agreement is not otherwise  terminated          as set forth in Section 8."
+  ]
+ },
+ "renewal_term": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "The  term of this  Agreement  shall  be two (2)  years  from the          Effective  Date with  automatic  annual  renewals  thereafter  provided          either  party does not provide  sixty (60) days  notice of  termination          prior to the renewal date or the Agreement is not otherwise  terminated          as set forth in Section 8."
+  ]
+ },
+ "governing_law": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "This Agreement is deemed to have been entered into  in the State          of Colorado,  and its  interpretation,  construction,  and the remedies          for its  enforcement  or breach  are to be applied  pursuant  to and in          accordance with the laws of the State of Colorado."
+  ]
+ },
+ "termination_for_convenience": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": []
+ },
+ "renewal_notice_period": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "The  term of this  Agreement  shall  be two (2)  years  from the          Effective  Date with  automatic  annual  renewals  thereafter  provided          either  party does not provide  sixty (60) days  notice of  termination          prior to the renewal date or the Agreement is not otherwise  terminated          as set forth in Section 8."
+  ]
+ },
+ "liability_cap": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": []
+ },
+ "non_compete": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": []
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "contract_id": "ReedsInc_20191113_10-Q_EX-10.4_11888303_EX-10.4_Development Agreement",
+ "parties": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "B C Marketing Concepts Inc., dba Full Sail Brewing Company",
+   "Reed's, Inc.",
+   "Reed's",
+   "Company"
+  ]
+ },
+ "agreement_date": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "October 11, 2019"
+  ]
+ },
+ "effective_date": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "October 11, 2019"
+  ]
+ },
+ "expiration_date": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "The term of this Agreement shall commence on the Effective Date and shall continue for the longer of the first anniversary of the Effective Date or the duration of the Manufacturing and Distribution Agreement (the \"Term\")."
+  ]
+ },
+ "renewal_term": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": []
+ },
+ "governing_law": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "This Agreement shall be governed by, and any dispute arising hereunder shall be determined in accordance with, the laws of State of New York (without giving effect to conflict of laws principles) including all matters of construction, validity and performance."
+  ]
+ },
+ "termination_for_convenience": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": []
+ },
+ "renewal_notice_period": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": []
+ },
+ "liability_cap": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": [
+   "EXCEPT WITH RESPECT TO THE INDEMNIFICATION OBLIGATIONS SET FORTH IN SECTION 9 WITH REGARD TO CLAIMS BY THIRD PARTIES, IN NO EVENT SHALL EITHER PARTY BE LIABLE FOR CONSEQUENTIAL, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE OR ENHANCED DAMAGES, LOST PROFITS OR REVENUES OR DIMINUTION IN VALUE ARISING OUT OF, RELATING TO, OR IN CONNECTION WITH ANY BREACH OF THIS AGREEMENT OR CLAIM HEREUNDER, REGARDLESS OF (A) WHETHER SUCH DAMAGES WERE FORESEEABLE, (B) WHETHER OR NOT IT WAS ADVISED OF THE POSSIBLITY OF SUCH DAMAGES, AND (C) THE LEGAL OR EQUITABLE THEORY (CONTRACT, TORT OR OTHERWISE) UPON WHICH THE CLAIM IS BASED."
+  ]
+ },
+ "non_compete": {
+  "present": null,
+  "value": null,
+  "quote": null,
+  "_cuad_hint": []
+ }
+}
