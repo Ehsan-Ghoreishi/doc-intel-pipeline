@@ -30,3 +30,18 @@ Open decisions to settle before labeling:
 2. Parties: full legal names only, no aliases.
 3. Duplicate values: use the first operative clause.
 4. non_compete: true only for a clause that bars a party from competing directly. Advertising limits on named competitors do not count.
+
+## Amendments (after labeling contracts 1-2)
+
+1. expiration_date, relative durations: if the reference date is an explicit date in
+   the contract (e.g. "two years after the Effective Date" and the Effective Date is
+   October 31, 2019), compute the value (2021-10-31). If the reference is not a fixed
+   date (e.g. "three years from the Launch Date"), value is null. In both cases
+   present is true and quote holds the sentence.
+2. liability_cap: true only for a limit on amount (a sum or formula) or on the time
+   to bring a claim. An exclusion of indirect or consequential damages alone is not a
+   cap. This differs from CUAD, which labels such exclusions as caps.
+3. non_compete: true for a clause that bars a party from competing directly, or from
+   working in a defined technology field with third parties during the term.
+   Advertising limits on named competitors do not count. Borderline cases are noted
+   in the contract's gold file.

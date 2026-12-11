@@ -1,9 +1,12 @@
 {
  "contract_id": "FuelcellEnergyInc_20191106_8-K_EX-10.1_11868007_EX-10.1_Development Agreement",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "ExxonMobil Research and Engineering Company",
+   "FuelCell Energy, Inc."
+  ],
+  "quote": "ExxonMobil Research and Engineering Company, a corporation of the State of Delaware (\"ExxonMobil\"); and FuelCell Energy, Inc., a corporation of the State of Delaware (\"FCE\").",
   "_cuad_hint": [
    "ExxonMobil Research and Engineering Company",
    "FCE",
@@ -12,59 +15,59 @@
   ]
  },
  "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2019-11-05",
+  "quote": "Date: November 5, 2019",
   "_cuad_hint": [
    "November 5, 2019"
   ]
  },
  "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2019-10-31",
+  "quote": "\"Effective Date\" means October 31, 2019.",
   "_cuad_hint": [
    "\"Effective Date\" means October 31, 2019."
   ]
  },
  "expiration_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2021-10-31",
+  "quote": "this Agreement will continue in full force beginning on the Effective Date and ending two (2) years thereafter (\"Term\").",
   "_cuad_hint": [
    "Unless sooner terminated in accordance with this Article, this Agreement will continue in full force beginning on the Effective Date and ending two (2) years thereafter (\"Term\")."
   ]
  },
  "renewal_term": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "New York",
+  "quote": "The validity and interpretation of this Agreement and the legal relations of the Parties to it will be governed by the laws of the State of New York",
   "_cuad_hint": [
    "The validity and interpretation of this Agreement and the legal relations of the Parties to it will be governed by the laws of the State of New York without recourse to its conflicts of law rules."
   ]
  },
  "termination_for_convenience": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": true,
+  "quote": "either Party may terminate this Agreement or all/part of a Project for any reason and at any time upon giving the other Party sixty (60) days prior written notice.",
   "_cuad_hint": [
    "Accordingly, either Party may terminate this Agreement or all/part of a Project for any reason and at any time upon giving the other Party sixty (60) days prior written notice."
   ]
  },
  "renewal_notice_period": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "liability_cap": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": [
@@ -72,9 +75,9 @@
   ]
  },
  "non_compete": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": true,
+  "quote": "During the Term of this Agreement, FCE will not conduct any Work using Generation 1 Technology in Carbon Capture Applications or any Work using Generation 2 Technology, independently or with third parties outside this Agreement, without prior written approval from ExxonMobil.",
   "_cuad_hint": [
    "During the Term of this Agreement, FCE will not conduct any Work using Generation 1 Technology in Carbon Capture Applications or any Work using Generation 2 Technology, independently or with third parties outside this Agreement, without prior written approval from ExxonMobil."
   ]
