@@ -63,3 +63,6 @@ Open decisions to settle before labeling:
 8. expiration_date with different terms per licensed asset or work stream: present=true,
    value=null, components listed in the note. A single date or computed date is used only
    when the whole agreement ends on one date.
+9. renewal_term: a sentence that only says the term "may be extended by written agreement"
+   is not a renewal term. renewal_term is true only for an option, an automatic renewal,
+   or a stated renewal period.
