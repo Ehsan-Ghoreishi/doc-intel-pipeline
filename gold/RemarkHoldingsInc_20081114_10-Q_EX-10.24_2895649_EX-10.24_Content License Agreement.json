@@ -1,9 +1,12 @@
 {
  "contract_id": "RemarkHoldingsInc_20081114_10-Q_EX-10.24_2895649_EX-10.24_Content License Agreement",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "World Book, Inc.",
+   "HSW International, Inc."
+  ],
+  "quote": "by and between World Book, Inc. (\"World Book\"), a Delaware corporation with offices at 233 North Michigan Avenue, Suite 2000, Chicago, IL 60601, and HSW International, Inc. (\"HSWI\"), a Delaware corporation",
   "_cuad_hint": [
    "World Book, Inc.",
    "HSWI",
@@ -12,74 +15,79 @@
   ]
  },
  "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2008-09-17",
+  "quote": "is entered into and effective September 17, 2008 (the \"Effective Date\")",
   "_cuad_hint": [
    "September 17, 2008"
   ]
  },
  "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2008-09-17",
+  "quote": "is entered into and effective September 17, 2008 (the \"Effective Date\")",
   "_cuad_hint": [
    "September 17, 2008"
   ]
  },
  "expiration_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2009-12-30",
+  "quote": "This Agreement shall commence on the Effective Date and, except as set forth in Subsection (ii), continue in full force and effect through the Delivery Period.",
   "_cuad_hint": [
    "This Agreement shall commence on the Effective Date and, except as set forth in Subsection (ii), continue in full force and effect through the Delivery Period."
-  ]
+  ],
+  "note": "Delivery Period (1.11) is July 1, 2008 - December 30, 2009; some licenses are perpetual and outlast the agreement"
  },
  "renewal_term": {
-  "present": null,
+  "present": true,
   "value": null,
-  "quote": null,
+  "quote": "HSWI shall have the right to renew the Agreement under materially the same terms or shall have an option to purchase the Translated Content outright",
   "_cuad_hint": [
    "At the end of such [*] ([*]) year period, HSWI shall have the right to renew the Agreement under materially the same terms or shall have an option to purchase the Translated Content outright to the extent rights permit and to the extent the parties mutually agree to terms for such sale."
-  ]
+  ],
+  "note": "renewal option held by HSWI; its length is redacted ([*]) in the source"
  },
  "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "New York",
+  "quote": "shall be governed by and construed in accordance with the laws of the State of New York without reference to conflict of law principles",
   "_cuad_hint": [
    "This Agreement, the rights and obligations of the parties hereto, and any claims or disputes thereto, shall be governed by and construed in accordance with the laws of the State of New York without reference to conflict of law principles. Venue for any proceedings not subject to arbitration under this Agreement shall be in the state and federal courts located in New York, New York."
   ]
  },
  "termination_for_convenience": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "section 6.2: material breach or bankruptcy only"
  },
  "renewal_notice_period": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "liability_cap": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": true,
+  "quote": "NEITHER PARTY SHALL BE LIABLE UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY AMOUNTS IN EXCESS IN THE AGGREGATE OF THE AMOUNT OF THE FEES PAID OR PAYABLE UNDER THIS AGREEMENT.",
   "_cuad_hint": [
    "EXCEPT FOR EITHER PARTY'S VIOLATION OF THE CONFIDENTIALITY OBLIGATIONS AND FOR EITHER PARTY'S INDEMNIFICATION OBLIGATIONS, NEITHER PARTY SHALL BE LIABLE UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY AMOUNTS IN EXCESS IN THE AGGREGATE OF THE AMOUNT OF THE FEES PAID OR PAYABLE UNDER THIS AGREEMENT.",
    "EXCEPT FOR EITHER PARTY'S VIOLATION OF THE CONFIDENTIALITY OBLIGATIONS AND FOR EITHER PARTY'S INDEMNIFICATION OBLIGATIONS, IN NO EVENT WILL EITHER PARTY BE LIABLE FOR SPECIAL, INCIDENTAL, CONSEQUENTIAL, INDIRECT OR PUNITIVE DAMAGES, OR LOST PROFITS, REGARDLESS OF WHETHER SUCH LIABILITY IS BASED ON BREACH OF CONTRACT, TORT, STRICT LIABILITY, BREACH OF WARRANTIES, FAILURE OF ESSENTIAL PURPOSE OR OTHERWISE AND EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES."
-  ]
+  ],
+  "note": "section 10.1, cap equal to fees paid or payable; confidentiality and indemnity are carved out"
  },
  "non_compete": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": true,
+  "quote": "Commencing on the Effective Date and continuing for eighteen (18) months, World Book shall work exclusively with HSWI to publish Chinese language Content for the Open Free Web and shall not itself, directly or indirectly, publish Chinese language Content for the Open Free Web.",
   "_cuad_hint": [
    "HSWI may not sublicense the Content, Images or Affinities to any paid-subscription website which is an aggregator of third-party content (for the avoidance of doubt, such shall not include the",
    "HSWI Websites).",
    "Notwithstanding anything to the contrary herein, attached as Attachment B is a list of companies (the \"Competitors II\") which are competitors with World Book and to whom sublicense may be made only with prior written consent of World Book, which World Book may withhold at its sole discretion."
-  ]
+  ],
+  "note": "borderline, section 2.5 binds World Book's own activity in a field (rule 7); CUAD labels sublicensing limits instead"
  }
 }
