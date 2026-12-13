@@ -1,77 +1,84 @@
 {
  "contract_id": "ArtaraTherapeuticsInc_20200110_8-K_EX-10.5_11943350_EX-10.5_License Agreement",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "ArTara, Inc.",
+   "The University of Iowa"
+  ],
+  "quote": "by and between ArTara, Inc. located at 1 Little West 12t h Street, New York, NY 10014 (\"ArTara\"), and The University of Iowa, located at c/o Division of Sponsored Programs, 2 Gilmore Hall, Iowa City, IA 52242 (\"University\")",
   "_cuad_hint": [
    "University",
    "ArTara, Inc.",
    "The University of Iowa",
    "ArTara"
-  ]
+  ],
+  "note": "contract names the party 'ArTara, Inc.'; filename and SEC filer say 'ArTara Therapeutics'; Chugai is mentioned but not a party"
  },
  "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2018-11-28",
+  "quote": "is entered into on November 28, 2018 (the \"Effective Date\")",
   "_cuad_hint": [
    "November 28, 2018"
   ]
  },
  "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2018-11-28",
+  "quote": "is entered into on November 28, 2018 (the \"Effective Date\")",
   "_cuad_hint": [
    "November 28, 2018"
   ]
  },
  "expiration_date": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "clause 8.1 is titled 'Term' but gives no duration or end date"
  },
  "renewal_term": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "Iowa",
+  "quote": "This Agreement shall be governed by the laws of the State of Iowa.",
   "_cuad_hint": [
    "This Agreement shall be governed by the laws of the State of Iowa."
   ]
  },
  "termination_for_convenience": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": true,
+  "quote": "This Agreement may be terminated by ArTara upon thirty (30) days prior written notice to University.",
   "_cuad_hint": [
    "This Agreement may be terminated by ArTara upon thirty (30) days prior written notice to University.",
    "Either Party may terminate the Project and all commitments and obligations with respect thereto, subject to Section 8.3 herein, upon thirty (30) days written notice to the other Party."
-  ]
+  ],
+  "note": "clause 8.1, ArTara only"
  },
  "renewal_notice_period": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "liability_cap": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": [
    "IN NO EVENT SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY UNDER THIS AGREEMENT IN A DIRECT ACTION BETWEEN THE PARTIES FOR SPECIAL, INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES (INCLUDING, WITHOUT LIMITATION, LOSS OF PROFITS) SUFFERED BY THE OTHER PARTY."
-  ]
+  ],
+  "note": "clause 6.4 only excludes special, indirect, incidental and consequential damages"
  },
  "non_compete": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
