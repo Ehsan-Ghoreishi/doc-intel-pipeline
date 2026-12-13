@@ -1,9 +1,14 @@
 {
  "contract_id": "ARMSTRONGFLOORING,INC_01_07_2019-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "Armstrong Flooring, Inc.",
+   "AFI Licensing LLC",
+   "AHF Holding, Inc.",
+   "Armstrong Hardwood Flooring Company"
+  ],
+  "quote": "is entered into by and between Armstrong Flooring, Inc., a Delaware corporation (\"Seller\") and AFI Licensing LLC, a Delaware limited liability company (\"Licensing\" and together with Seller, \"Arizona\") and AHF Holding, Inc. (formerly known as Tarzan HoldCo, Inc.), a Delaware corporation (\"Buyer\") and Armstrong Hardwood Flooring Company, a Tennessee corporation (the \"Company\" and together with Buyer the \"Buyer Entities\")",
   "_cuad_hint": [
    "\"Licensing\" and together with Seller, \"Arizona\"",
    "the \"Company\" and together with Buyer the \"Buyer Entities\"",
@@ -15,67 +20,71 @@
    "Armstrong Hardwood Flooring Company",
    "Buyer",
    "Armstrong Flooring, Inc."
-  ]
+  ],
+  "note": "four entities; AHF Holding, Inc. was formerly Tarzan HoldCo, Inc."
  },
  "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2018-12-31",
+  "quote": "dated as of December 31, 2018 (the \"Effective Date\")",
   "_cuad_hint": [
    "December 31, 2018"
   ]
  },
  "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2018-12-31",
+  "quote": "dated as of December 31, 2018 (the \"Effective Date\")",
   "_cuad_hint": [
    "December 31, 2018"
   ]
  },
  "expiration_date": {
-  "present": null,
+  "present": true,
   "value": null,
-  "quote": null,
+  "quote": "Unless earlier terminated pursuant to the provisions hereof, the term of this Agreement and the licenses and other grants of rights (and related obligations) under this Agreement shall (i) with respect to the Arizona Licensed Trademarks, be for the Arizona Trademark License Term, (ii) with respect to the Diamond Licensed Trademarks, be for the Diamond Trademark License Term, (iii) with respect to the Phase- Out Marks, be for the term set forth in Section 6.6, and (iv) with respect to Copyrights, Know-How and Patents, be in perpetuity.",
   "_cuad_hint": [
    "Unless earlier terminated pursuant to the provisions hereof, the term of this Agreement and the licenses and other grants of rights (and related obligations) under this Agreement shall (i) with respect to the Arizona Licensed Trademarks, be for the Arizona Trademark License Term, (ii) with respect to the Diamond Licensed Trademarks, be for the Diamond Trademark License Term, (iii) with respect to the Phase- Out Marks, be for the term set forth in Section 6.6, and (iv) with respect to Copyrights, Know-How and Patents, be in perpetuity."
-  ]
+  ],
+  "note": "per asset: Arizona trademarks 24 months, Diamond trademarks 18 months, Phase-Out Marks per section 6.6, copyrights/know-how/patents perpetual"
  },
  "renewal_term": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "Delaware",
+  "quote": "This Agreement shall be governed by the laws of the State of Delaware, its rules of conflict of laws notwithstanding.",
   "_cuad_hint": [
    "This Assignment shall be governed by the laws of the State of Delaware, its rules of conflict of laws notwithstanding.",
    "This Agreement shall be governed by the laws of the State of Delaware, its rules of conflict of laws notwithstanding."
-  ]
+  ],
+  "note": "the patent and trademark assignment exhibits are also governed by Delaware law"
  },
  "termination_for_convenience": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "renewal_notice_period": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "liability_cap": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "indemnification clause exists, no cap found"
  },
  "non_compete": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []

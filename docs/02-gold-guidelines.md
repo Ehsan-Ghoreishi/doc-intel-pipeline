@@ -60,3 +60,6 @@ Open decisions to settle before labeling:
    restriction only stops a party from dealing with the counterparty's competitors
    (e.g. sponsorship, advertising or supply exclusivity in favor of the counterparty).
    This differs from CUAD, which labels many exclusivity clauses as non-compete.
+8. expiration_date with different terms per licensed asset or work stream: present=true,
+   value=null, components listed in the note. A single date or computed date is used only
+   when the whole agreement ends on one date.
