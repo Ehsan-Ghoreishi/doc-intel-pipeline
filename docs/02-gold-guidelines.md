@@ -73,3 +73,5 @@ Open decisions to settle before labeling:
 11. Quotes in gold files are stored with whitespace collapsed and scan artifacts (lines
     of dashes, stray spacing) removed. The grounding check (Day 7) normalizes the
     source text the same way before matching.
+12. Parties written as "person X, director of company Y": use the company as the party and
+    mention the person in the note. If the person contracts in their own name, use the person.

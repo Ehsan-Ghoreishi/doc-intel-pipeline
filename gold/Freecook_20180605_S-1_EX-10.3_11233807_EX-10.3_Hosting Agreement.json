@@ -1,72 +1,80 @@
 {
  "contract_id": "Freecook_20180605_S-1_EX-10.3_11233807_EX-10.3_Hosting Agreement",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "FreeCook",
+   "Mitchell's Web Advance, PLC"
+  ],
+  "quote": "is entered into on January 11, 2018 by and between Natalija Tunevic, director of FreeCook (hereinafter referred to as \"Client\") and Mitchell Vitalis, director of Mitchell's Web Advance, PLC (hereinafter referred to as \"Company\")",
   "_cuad_hint": [
    "FreeCook",
    "Client",
    "Mitchell's Web Advance, PLC",
    "Company"
-  ]
+  ],
+  "note": "signed by the directors Natalija Tunevic and Mitchell Vitalis on behalf of their companies (rule 12)"
  },
  "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2018-01-11",
+  "quote": "is entered into on January 11, 2018",
   "_cuad_hint": [
    "January 11, 2018"
   ]
  },
  "effective_date": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "no defined effective date; project work starts 2018-02-08"
  },
  "expiration_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2018-05-03",
+  "quote": "Terms of the project: 12 weeks from February 8, 2018 to May 3, 2018.",
   "_cuad_hint": [
    "Terms of the project: 12 weeks from February 8, 2018 to May 3, 2018"
-  ]
+  ],
+  "note": "borderline: only a project delivery period is stated; hosting duration is not specified"
  },
  "renewal_term": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "governing_law": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "no governing law clause"
  },
  "termination_for_convenience": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": [
    "Company at its sole discretion may at any time alter or cease providing the Customer Service which it has agreed to provide to Client relating to Client Website pursuant to this Agreement without any liability to Company."
-  ]
+  ],
+  "note": "section 4 lets the Company stop customer service, not the agreement; CUAD labels it, rule excludes it"
  },
  "renewal_notice_period": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "liability_cap": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "non_compete": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
