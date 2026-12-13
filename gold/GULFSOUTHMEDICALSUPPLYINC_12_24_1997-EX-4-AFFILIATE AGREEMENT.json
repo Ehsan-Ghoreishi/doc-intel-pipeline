@@ -1,72 +1,78 @@
 {
  "contract_id": "GULFSOUTHMEDICALSUPPLYINC_12_24_1997-EX-4-AFFILIATE AGREEMENT",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "Physician Sales & Service, Inc.",
+   "William W. McInnes"
+  ],
+  "quote": "This Affiliate Agreement represents an agreement between the undersigned and PSS regarding certain rights and obligations of the undersigned in connection with the shares of PSS to be received by the undersigned as a result of the Merger.",
   "_cuad_hint": [
    "GSMS",
    "Gulf South Medical Supply, Inc.",
    "PSS Merger Corp.",
    "Physician Sales & Service, Inc.",
    "PSS"
-  ]
+  ],
+  "note": "'the undersigned' is William W. McInnes (signature block); GSMS is the merging company, not a party; CUAD labels GSMS"
  },
  "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "1997-12-14",
+  "quote": "This Affiliate Agreement is executed as of the 14th day of December, 1997.",
   "_cuad_hint": [
    "AGREED TO AND ACCEPTED as of December 14, 1997",
    "This Affiliate Agreement is executed as of the 14th day of December, 1997."
   ]
  },
  "effective_date": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "no defined effective date; 'effective time of the Merger' is a different event"
  },
  "expiration_date": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "no term; section 6 sets a three-year duty for PSS to file reports, not the agreement's term"
  },
  "renewal_term": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "Delaware",
+  "quote": "This Affiliate Agreement shall be governed by the laws of the State of Delaware.",
   "_cuad_hint": [
    "This Affiliate Agreement shall be governed by the laws of the State of Delaware."
   ]
  },
  "termination_for_convenience": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "renewal_notice_period": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "liability_cap": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "non_compete": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
