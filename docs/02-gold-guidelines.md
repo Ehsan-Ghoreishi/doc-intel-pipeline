@@ -70,3 +70,6 @@ Open decisions to settle before labeling:
     text itself states. Terms that live in the referenced base agreement are
     present=false. The date of the amendment is used for agreement_date and
     effective_date; the base agreement's date goes in the note.
+11. Quotes in gold files are stored with whitespace collapsed and scan artifacts (lines
+    of dashes, stray spacing) removed. The grounding check (Day 7) normalizes the
+    source text the same way before matching.

@@ -1,69 +1,76 @@
 {
  "contract_id": "ENTRUSTINC_07_24_1998-EX-10.5-STRATEGIC ALLIANCE AGREEMENT",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "Northern Telecom Limited",
+   "Entrust Technologies Inc."
+  ],
+  "quote": "THIS STRATEGIC ALLIANCE AGREEMENT (this \"Agreement\") is made as of 31 December, 1996, between NORTHERN TELECOM LIMITED, a Canadian corporation (\"NTL\"), and ENTRUST TECHNOLOGIES INC., a Maryland corporation (\"ETI\").",
   "_cuad_hint": [
    "NTL",
    "ENTRUST TECHNOLOGIES INC.",
    "NORTHERN TELECOM LIMITED",
    "ETI"
-  ]
+  ],
+  "note": "'Nortel' is a collective term for NTL and its subsidiaries, not a separate party"
  },
  "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "1996-12-31",
+  "quote": "is made as of 31 December, 1996",
   "_cuad_hint": [
    "1996",
    "31 December,"
-  ]
+  ],
+  "note": "date written as '31 December, 1996', split across lines in the source"
  },
  "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "1996-12-31",
+  "quote": "\"Effective Date\" means the close of business on the date specified in the preamble hereof.",
   "_cuad_hint": []
  },
  "expiration_date": {
-  "present": null,
+  "present": true,
   "value": null,
-  "quote": null,
+  "quote": "this Agreement shall terminate on the later of (i) the third anniversary of the Effective Date or (ii) the date on which ETI ceases to be a Subsidiary of NTL.",
   "_cuad_hint": [
    "Except as otherwise provided in this Agreement, this                ----                                                       Agreement shall terminate on the later of (i) the third anniversary of the Effective Date or (ii) the date on which ETI ceases to be a Subsidiary of NTL."
-  ]
+  ],
+  "note": "second condition is an event, so no computable date; patent licenses have their own ten-year limit"
  },
  "renewal_term": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "Ontario",
+  "quote": "This Agreement shall be governed by and be construed in accordance with the laws of the Province of Ontario, Canada.",
   "_cuad_hint": [
    "This Agreement shall be governed by and be                --------- ----                                            construed in accordance with the laws of the Province of Ontario, Canada."
   ]
  },
  "termination_for_convenience": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "section 10.02: breach (60 days) and insolvency only"
  },
  "renewal_notice_period": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "liability_cap": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": true,
+  "quote": "ETI's liability to Nortel arising from or relating to the intellectual property indemnity set forth in the Enterprise License shall not exceed 50% (fifty percent) of the monies paid by Nortel thereunder to a maximum of U.S.$1,000,000 (one million U.S. dollars).",
   "_cuad_hint": [
    "Except for breach of Article                -------------------------------                               VIII and for Article XII, in no event shall either Party be liable to the other Party for any indirect, incidental and/or consequential damages resulting from a breach of this agreement, including without limitation lost business, lost savings, and lost profits even if the breaching Party has been advised of the possibility of the occurrence of such damages.",
    "In no event shall either Party be liable for any special or punitive damages arising from breach of this Agreement.",
@@ -71,10 +78,11 @@
    "ETI's liability to Nortel arising from or relating to the intellectual     property indemnity set forth in the Enterprise License shall not exceed 50%     (fifty percent) of the monies paid by Nortel thereunder to a maximum of     U.S.$1,000,000 (one million U.S. dollars).",
    "Notwithstanding the foregoing, each of Nortel's and Entrust's liability to the other Party for breach of Article II shall not exceed U.S.$10,000,000.",
    "Notwithstanding any provision of the Source Code              -----------------                                                  License, ETI shall not be required to honour any product warranty or intellectual property indemnity set forth in the Source Code License, to the extent that such breach of warranty or indemnity relates to a defect in any of the Entrust Products as of the Effective Date or the infringement or misappropriation of any third party rights incorporated into the Entrust Products as of the Effective Date."
-  ]
+  ],
+  "note": "cap on one indemnity only; CUAD spans cover the consequential damages exclusion and miss this clause"
  },
  "non_compete": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
