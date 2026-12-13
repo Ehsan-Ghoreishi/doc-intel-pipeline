@@ -66,3 +66,7 @@ Open decisions to settle before labeling:
 9. renewal_term: a sentence that only says the term "may be extended by written agreement"
    is not a renewal term. renewal_term is true only for an option, an automatic renewal,
    or a stated renewal period.
+10. Amendments and other documents that reference a base agreement: label only what the
+    text itself states. Terms that live in the referenced base agreement are
+    present=false. The date of the amendment is used for agreement_date and
+    effective_date; the base agreement's date goes in the note.

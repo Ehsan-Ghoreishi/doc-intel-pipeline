@@ -1,70 +1,76 @@
 {
  "contract_id": "BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement4",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "Stremick's Heritage Foods, LLC",
+   "Premier Nutrition Corporation"
+  ],
+  "quote": "entered into by and between Stremicks Heritage Foods, LLC (\"Heritage\") Premier Nutrition Corporation (\"Premier\")",
   "_cuad_hint": [
    "Stremicks Heritage Foods, LLC",
    "Heritage",
    "Premier Nutrition Corporation",
    "Premier"
-  ]
+  ],
+  "note": "body spells 'Stremicks', title and signature spell \"Stremick's\"; normalize apostrophes when comparing"
  },
  "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2019-07-03",
+  "quote": "is effective as of July 3, 2019 (\"Third Amendment Effective Date\")",
   "_cuad_hint": [
    "July 3, 2019"
-  ]
+  ],
+  "note": "this document is Amendment No. 3; the base Manufacturing Agreement is dated 2017-07-01"
  },
  "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2019-07-03",
+  "quote": "is effective as of July 3, 2019 (\"Third Amendment Effective Date\")",
   "_cuad_hint": [
    "July 3, 2019"
   ]
  },
  "expiration_date": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "renewal_term": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "governing_law": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "governing law is in the base agreement, not in this amendment (rule 10)"
  },
  "termination_for_convenience": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "renewal_notice_period": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "liability_cap": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "non_compete": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
