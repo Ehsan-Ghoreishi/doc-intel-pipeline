@@ -45,3 +45,10 @@ Open decisions to settle before labeling:
    working in a defined technology field with third parties during the term.
    Advertising limits on named competitors do not count. Borderline cases are noted
    in the contract's gold file.
+4. renewal_notice_period: true only for notice required to prevent or terminate a
+   renewal (non-renewal notice, as in CUAD's "Notice Period To Terminate Renewal").
+   Notice required to exercise a renewal option is not labeled here; noted in
+   renewal_term instead.
+5. Template contracts with blank dates: agreement_date and effective_date are
+   present=false when no full date can be read. A duration anchored to a blank
+   date has present=true and value=null.
