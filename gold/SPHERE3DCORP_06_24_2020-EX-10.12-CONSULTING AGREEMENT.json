@@ -1,9 +1,12 @@
 {
  "contract_id": "SPHERE3DCORP_06_24_2020-EX-10.12-CONSULTING AGREEMENT",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "Groupe Parameus Corp",
+   "Sphere 3D Corp."
+  ],
+  "quote": "by and between GROUPE PARAMEUS CORP , a (hereinafter, the \"Consultant\"), with an address at 80 Cumberland street, suite 1707 Toronto Ont. (the \"Consultant\"), and Sphere 3D Corp., with an address at 895 Don Mills Road Bldg 2 Toronto Ontario Canada (\"Company\")",
   "_cuad_hint": [
    "GROUPE PARAMEUS CORP",
    "Consultant",
@@ -12,69 +15,80 @@
   ]
  },
  "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2020-06-01",
+  "quote": "is made and entered into as of June 1st, 2020 (the \"Effective Date\")",
   "_cuad_hint": [
    "June 1st, 2020"
   ]
  },
  "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2020-06-01",
+  "quote": "is made and entered into as of June 1st, 2020 (the \"Effective Date\")",
   "_cuad_hint": [
    "June 1st, 2020"
   ]
  },
  "expiration_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2021-05-31",
+  "quote": "This Agreement is for a term (the \"Term\") of 12 months from the Effective Date on June 1st 2020 and expiring May 31st 2021.",
   "_cuad_hint": [
    "This Agreement is for a term (the \"Term\") of 12 months from the Effective Date on June 1s t 2020 and expiring May 31st 2021."
   ]
  },
  "renewal_term": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": {
+   "amount": 1,
+   "unit": "months",
+   "auto": true
+  },
+  "quote": "Without notification the contract will automatically extend for an additional month of service.",
   "_cuad_hint": [
    "Without notification the contract will automatically extend for an additional month of service."
   ]
  },
  "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "New York",
+  "quote": "This Consulting Agreement shall be governed by, and construed pursuant to the laws of the State of New York",
   "_cuad_hint": [
    "This Consulting Agreement shall be governed by, and construed pursuant to the laws of the State of New York, applicable to agreements made and performed wholly within such State."
   ]
  },
  "termination_for_convenience": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "no termination right stated; only a non-extension notice"
  },
  "renewal_notice_period": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": {
+   "amount": 5,
+   "unit": "days"
+  },
+  "quote": "The company must notify the consultant within 5 days of the conclusion of the 12 month term.",
   "_cuad_hint": [
    "In the case that the company would not like to extend the terms of agreement for an additional month. The company must notify the consultant within 5 days of the conclusion of the 12 month term."
-  ]
+  ],
+  "note": "notice is due after the term ends, not before; it prevents the one-month extension"
  },
  "liability_cap": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "indemnification clause only"
  },
  "non_compete": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "'non-competition' appears only in the consultant's statement that no prior obligation prevents performance"
  }
 }
