@@ -52,3 +52,11 @@ Open decisions to settle before labeling:
 5. Template contracts with blank dates: agreement_date and effective_date are
    present=false when no full date can be read. A duration anchored to a blank
    date has present=true and value=null.
+6. renewal_term with several options of different lengths: present=true, value=null,
+   options listed in the note. A single {amount, unit, auto} is used only when there
+   is one renewal pattern.
+7. non_compete boundary: true when a party is barred from its own activity in a
+   business or technology field (alone or with third parties). false when the
+   restriction only stops a party from dealing with the counterparty's competitors
+   (e.g. sponsorship, advertising or supply exclusivity in favor of the counterparty).
+   This differs from CUAD, which labels many exclusivity clauses as non-compete.
