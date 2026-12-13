@@ -1,9 +1,14 @@
 {
  "contract_id": "BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "The Bon-Ton Stores, Inc.",
+   "GA Retail, Inc.",
+   "Tiger Capital Group, LLC",
+   "Wilmington Savings Fund Society, FSB"
+  ],
+  "quote": "by and between The Bon-Ton Stores, Inc. and its associated chapter 11 debtors in possession (collectively, \"Merchant\"),1 on the one hand, and (a) a contractual joint venture comprised of GA Retail, Inc. (\"GA\") and Tiger Capital Group, LLC (\"Tiger\" and collectively with GA, the \"Agent\") and (b) Wilmington Savings Fund Society, FSB, as the indenture agent and collateral trustee",
   "_cuad_hint": [
    "Notes Trustee",
    "Tiger Capital Group, LLC",
@@ -17,66 +22,73 @@
    "Purchaser and Merchant are collectively the \"Parties.\"",
    "collectively, \"Merchant\"",
    "The Bon-Ton Stores, Inc."
-  ]
+  ],
+  "note": "Merchant also includes Bon-Ton's affiliated chapter 11 debtors, not named in the text; Agent = GA + Tiger joint venture"
  },
  "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2018-04-18",
+  "quote": "This Agency Agreement (\"Agreement\") is made as of April 18, 2018",
   "_cuad_hint": [
    "April 18, 2018,"
   ]
  },
  "effective_date": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "no defined Effective Date; Closing is due by April 19, 2018"
  },
  "expiration_date": {
-  "present": null,
+  "present": true,
   "value": null,
-  "quote": null,
-  "_cuad_hint": []
+  "quote": "shall end at each Store no later than August 31, 2018",
+  "_cuad_hint": [],
+  "note": "several dates: sale term ends by 2018-08-31 (section 6.1); designation rights end 2018-12-31, extendable by written agreement"
  },
  "renewal_term": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "extension only by written agreement of the parties (rule 9)"
  },
  "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "Delaware",
+  "quote": "This Agreement shall be governed by and interpreted in accordance with the laws of the State of Delaware without reference to any conflict of laws provisions thereof, except where governed by the Bankruptcy Code.",
   "_cuad_hint": [
    "This Agreement shall be governed by and interpreted in accordance with the laws of the State of Delaware without reference to any conflict of laws provisions thereof, except where governed by the Bankruptcy Code."
   ]
  },
  "termination_for_convenience": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": [
    "Subject to the Wind-Down Budget and payment of Expenses, Agent shall use the E-Commerce Platform in connection with the GOB Sale to fulfill customer orders made during the GOB Sale Term and otherwise promote the GOB Sale (in Agent's capacity as Agent hereunder), provided that Agent shall have the option, in its sole discretion, to terminate the use of the E-Commerce Platform at any time after four weeks of use."
-  ]
+  ],
+  "note": "borderline: section 6.1 lets Agent end the sale store-by-store on 7 days' notice, but the agreement itself continues"
  },
  "renewal_notice_period": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "liability_cap": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "$574,831,000 is a purchase price ceiling, not a liability cap"
  },
  "non_compete": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "Agent is the exclusive agent; exclusivity, not non-compete (rule 7)"
  }
 }
