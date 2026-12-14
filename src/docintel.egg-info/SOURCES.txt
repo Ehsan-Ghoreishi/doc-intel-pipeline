@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+src/docintel/__init__.py
+src/docintel/fields.py
+src/docintel/schema.py
+src/docintel.egg-info/PKG-INFO
+src/docintel.egg-info/SOURCES.txt
+src/docintel.egg-info/dependency_links.txt
+src/docintel.egg-info/requires.txt
+src/docintel.egg-info/top_level.txt
+tests/test_schema.py
