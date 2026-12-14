@@ -1,76 +1,83 @@
 {
- "contract_id": "TEARDROPGOLFCO_10_23_1996-EX-10.12-ENDORSEMENT AGREEMENT",
- "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "Consolidated Artists  Inc.",
-   "Consolidated Artists",
-   "Teardrop Putter Corporation",
-   "TPC"
-  ]
- },
- "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "(1st)  day of January, 1996"
-  ]
- },
- "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "The term of this Agreement shall commence January 1, 1996, and shall continue for a period of three (3) years, concluding December 31, 1998."
-  ]
- },
- "expiration_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "The term of this Agreement shall commence January 1, 1996, and shall continue for a period of three (3) years, concluding December 31, 1998."
-  ]
- },
- "renewal_term": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "This Agreement shall be governed by and construed in accordance with the laws of the Commonwealth of Virginia applicable to contracts entered into and wholly to be performed within the Commonwealth of Virginia and, in the event of any litigation arising out of this Agreement, venue shall be the Commonwealth of Virginia."
-  ]
- },
- "termination_for_convenience": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "renewal_notice_period": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "liability_cap": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "non_compete": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- }
+  "contract_id": "TEARDROPGOLFCO_10_23_1996-EX-10.12-ENDORSEMENT AGREEMENT",
+  "parties": {
+    "present": true,
+    "value": [
+      "Teardrop Putter Corporation",
+      "Consolidated Artists Inc."
+    ],
+    "quote": "made and entered into this first (1st) day of January, 1996, by and between Teardrop Putter Corporation",
+    "_cuad_hint": [
+      "Consolidated Artists  Inc.",
+      "Consolidated Artists",
+      "Teardrop Putter Corporation",
+      "TPC"
+    ],
+    "note": "Brett Ogle (golfer) is not a party; Consolidated Artists holds his rights."
+  },
+  "agreement_date": {
+    "present": true,
+    "value": "1996-01-01",
+    "quote": "this first (1st) day of January, 1996",
+    "_cuad_hint": [
+      "(1st)  day of January, 1996"
+    ]
+  },
+  "effective_date": {
+    "present": true,
+    "value": "1996-01-01",
+    "quote": "The term of this Agreement shall commence January 1, 1996",
+    "_cuad_hint": [
+      "The term of this Agreement shall commence January 1, 1996, and shall continue for a period of three (3) years, concluding December 31, 1998."
+    ]
+  },
+  "expiration_date": {
+    "present": true,
+    "value": "1998-12-31",
+    "quote": "concluding December 31, 1998",
+    "_cuad_hint": [
+      "The term of this Agreement shall commence January 1, 1996, and shall continue for a period of three (3) years, concluding December 31, 1998."
+    ]
+  },
+  "renewal_term": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "governing_law": {
+    "present": true,
+    "value": "Virginia",
+    "quote": "governed by and construed in accordance with the laws of the Commonwealth of Virginia",
+    "_cuad_hint": [
+      "This Agreement shall be governed by and construed in accordance with the laws of the Commonwealth of Virginia applicable to contracts entered into and wholly to be performed within the Commonwealth of Virginia and, in the event of any litigation arising out of this Agreement, venue shall be the Commonwealth of Virginia."
+    ]
+  },
+  "termination_for_convenience": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": [],
+    "note": "Paras 17, 21, 22 are event-based (Ogle stops using product, insolvency/non-payment, Ogle death/felony)."
+  },
+  "renewal_notice_period": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "liability_cap": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": [],
+    "note": "Para 23 is a one-way indemnity, no cap."
+  },
+  "non_compete": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": [],
+    "note": "Para 3/5 exclusivity in favor of TPC (rule 7): Consolidated Artists cannot license Ogle to other putters."
+  }
 }
