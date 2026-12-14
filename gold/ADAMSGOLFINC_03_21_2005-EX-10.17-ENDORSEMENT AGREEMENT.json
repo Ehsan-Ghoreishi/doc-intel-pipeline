@@ -1,78 +1,85 @@
 {
- "contract_id": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
- "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "ADAMS GOLF",
-   "CONSULTANT",
-   "TOM WATSON",
-   "ADAMS GOLF, LTD."
-  ]
- },
- "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "January 13, 2005"
-  ]
- },
- "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "The Term of this Agreement shall be for a period of [* ****] years and [*****] months commencing the 1st day of September 2004 and terminating the [*****] day of [*****]."
-  ]
- },
- "expiration_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "The Term of this Agreement shall be for a period of [* ****] years and [*****] months commencing the 1st day of September 2004 and terminating the [*****] day of [*****]."
-  ]
- },
- "renewal_term": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "This Agreement shall be governed and construed according to the laws of the State of Kansas."
-  ]
- },
- "termination_for_convenience": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "renewal_notice_period": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "liability_cap": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "non_compete": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "When endorsing a non-competitive product, under no circumstances shall CONSULTANT wear, play, use, hold or in any way be associated with an ADAMS GOLF competitor's Product."
-  ]
- }
+  "contract_id": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+  "parties": {
+    "present": true,
+    "value": [
+      "ADAMS GOLF, LTD.",
+      "Tom Watson"
+    ],
+    "quote": "This Agreement is entered into on January 13, 2005 between professional golfer, TOM WATSON, (hereinafter referred to as \"CONSULTANT\") and ADAMS GOLF, LTD.",
+    "_cuad_hint": [
+      "ADAMS GOLF",
+      "CONSULTANT",
+      "TOM WATSON",
+      "ADAMS GOLF, LTD."
+    ]
+  },
+  "agreement_date": {
+    "present": true,
+    "value": "2005-01-13",
+    "quote": "This Agreement is entered into on January 13, 2005",
+    "_cuad_hint": [
+      "January 13, 2005"
+    ]
+  },
+  "effective_date": {
+    "present": true,
+    "value": "2004-09-01",
+    "quote": "commencing the 1st day of September 2004",
+    "_cuad_hint": [
+      "The Term of this Agreement shall be for a period of [* ****] years and [*****] months commencing the 1st day of September 2004 and terminating the [*****] day of [*****]."
+    ]
+  },
+  "expiration_date": {
+    "present": true,
+    "value": null,
+    "quote": "The Term of this Agreement shall be for a period of [* ****] years and [*****] months commencing the 1st day of September 2004 and terminating the [*****] day of [*****].",
+    "_cuad_hint": [
+      "The Term of this Agreement shall be for a period of [* ****] years and [*****] months commencing the 1st day of September 2004 and terminating the [*****] day of [*****]."
+    ],
+    "note": "Duration and end date redacted."
+  },
+  "renewal_term": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "governing_law": {
+    "present": true,
+    "value": "Kansas",
+    "quote": "This Agreement shall be governed and construed according to the laws of the State of Kansas.",
+    "_cuad_hint": [
+      "This Agreement shall be governed and construed according to the laws of the State of Kansas."
+    ]
+  },
+  "termination_for_convenience": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": [],
+    "note": "Sections 22-23: inability to play, or material breach only."
+  },
+  "renewal_notice_period": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "liability_cap": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": [],
+    "note": "Mutual indemnities, no cap."
+  },
+  "non_compete": {
+    "present": true,
+    "value": true,
+    "quote": "CONSULTANT shall not: A.give the right to use or permit the use of CONSULTANT'S name, facsimile signature, nickname, voice or likeness to any other manufacturer or seller of PRODUCT; B.sponsor or endorse PRODUCT made or sold by any other manufacturer or seller; or C.serve as a CONSULTANT or advisor of any other manufacturer or seller of PRODUCT.",
+    "_cuad_hint": [
+      "When endorsing a non-competitive product, under no circumstances shall CONSULTANT wear, play, use, hold or in any way be associated with an ADAMS GOLF competitor's Product."
+    ],
+    "note": "Rule 7: explicit negative covenant on Consultant's own endorsement activity in the field. Also para 5 exclusive use of Mandatory Products."
+  }
 }
