@@ -31,3 +31,18 @@ followed, not that real contracts are handled. Real-contract accuracy is measure
 - r4 ("may be extended for an additional two year period with the written consent of both parties") failed in both. My a_v2 wording ("no defined length or no commitment") let the model treat a named length as a renewal.
 - a_v3 changes only that rule: an "extended by consent" sentence is never a renewal, even with a length; renewal needs renewal wording ("renews", or named renewal terms).
 - The line between this and "shall renew only upon mutual written agreement for up to three one-year terms" (labeled as renewal) is the wording. This is a real ambiguity; keep it in the error analysis (Day 10).
+
+## a_v3 on dev (30 contracts, quick_check vs CUAD presence)
+
+Tokens: 610,777 in / 19,672 out; 30/30 parsed.
+
+| field | a_v1 both/model_only/cuad_only/neither | a_v3 |
+|---|---|---|
+| expiration_date | 21/0/4/5 | 25/0/0/5 |
+| renewal_term | 5/2/0/23 | 5/1/0/24 |
+| all other fields | unchanged | unchanged |
+
+- expiration_date cuad_only 4 -> 0: the "indefinite / until terminated" gap is closed.
+- renewal_term model_only 2 -> 1: one false renewal removed (the Exact Sciences case remains; check manually).
+- No regression in any other field.
+- Open: liability_cap cuad_only 11 (labeling-rule difference, consequential-damages exclusion is not a cap); termination_for_convenience model_only 3 (Arca, Hydron, VariableSeparateAccount): manual check pending.
