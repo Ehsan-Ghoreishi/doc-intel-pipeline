@@ -1,78 +1,85 @@
 {
- "contract_id": "VNUE,INC_07_10_2015-EX-10.1-SPONSORSHIP AGREEMENT",
- "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "ANTHEMIC, LLC",
-   "ANTHEMIC",
-   "VNUE INC",
-   "Sponsor\""
-  ]
- },
- "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "June 23, 2015"
-  ]
- },
- "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "JUNE 23, 2015"
-  ]
- },
- "expiration_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "This term of this Agreement commences on the Effective Date and terminates on August 2nd, 2015 upon completion of event."
-  ]
- },
- "renewal_term": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "This Agreement is to be governed and construed according to the laws of the State of California without regard to conflicts of law."
-  ]
- },
- "termination_for_convenience": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "renewal_notice_period": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "liability_cap": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "EXCEPT FOR INDEMNIFICATION  OBLIGATIONS DUE TO LIABILITIES TO THIRD PARTIES, NOTWITHSTANDING ANY PROVISION CONTAINED IN THIS AGREEMENT TO THE CONTRARY, NO PARTY TO THIS AGREEMENT WILL BE LIABLE TO ANY OTHER PARTY TO THIS AGREEMENT FOR ANY INCIDENTAL, INDIRECT, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES (INCLUDING DAMAGES FOR LOSS OF USE, POWER, BUSINESS GOOD WILL, REVENUE OR PROFIT, NOR FOR INCREASED EXPENSES, OR BUSINESS INTERRUPTION) ARISING OUT OF OR RELATED TO THE PERFORMANCE OR NON PERFORMANCE OF THIS AGREEMENT UNLESS THE DAMAGES AROSE DUE TO A PARTY'S GROSS NEGLIGENCE OR WILLFUL BREACH OF THIS AGREEMENT."
-  ]
- },
- "non_compete": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- }
+  "contract_id": "VNUE,INC_07_10_2015-EX-10.1-SPONSORSHIP AGREEMENT",
+  "parties": {
+    "present": true,
+    "value": [
+      "ANTHEMIC, LLC",
+      "VNUE Inc"
+    ],
+    "quote": "by and between ANTHEMIC, LLC (\"ANTHEMIC\") and VNUE INC (the \"Sponsor\")",
+    "_cuad_hint": [
+      "ANTHEMIC, LLC",
+      "ANTHEMIC",
+      "VNUE INC",
+      "Sponsor\""
+    ]
+  },
+  "agreement_date": {
+    "present": true,
+    "value": "2015-06-23",
+    "quote": "is entered into as of JUNE 23, 2015 (the \"Effective Date\")",
+    "_cuad_hint": [
+      "June 23, 2015"
+    ]
+  },
+  "effective_date": {
+    "present": true,
+    "value": "2015-06-23",
+    "quote": "is entered into as of JUNE 23, 2015 (the \"Effective Date\")",
+    "_cuad_hint": [
+      "JUNE 23, 2015"
+    ]
+  },
+  "expiration_date": {
+    "present": true,
+    "value": "2015-08-02",
+    "quote": "This term of this Agreement commences on the Effective Date and terminates on August 2nd, 2015 upon completion of event.",
+    "_cuad_hint": [
+      "This term of this Agreement commences on the Effective Date and terminates on August 2nd, 2015 upon completion of event."
+    ]
+  },
+  "renewal_term": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": [],
+    "note": "Section 4 is a first-look right for the 2016 event, not a renewal."
+  },
+  "governing_law": {
+    "present": true,
+    "value": "California",
+    "quote": "governed and construed according to the laws of the State of California without regard to conflicts of law.",
+    "_cuad_hint": [
+      "This Agreement is to be governed and construed according to the laws of the State of California without regard to conflicts of law."
+    ]
+  },
+  "termination_for_convenience": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": [],
+    "note": "Section 3: termination only for material breach."
+  },
+  "renewal_notice_period": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "liability_cap": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": [
+      "EXCEPT FOR INDEMNIFICATION  OBLIGATIONS DUE TO LIABILITIES TO THIRD PARTIES, NOTWITHSTANDING ANY PROVISION CONTAINED IN THIS AGREEMENT TO THE CONTRARY, NO PARTY TO THIS AGREEMENT WILL BE LIABLE TO ANY OTHER PARTY TO THIS AGREEMENT FOR ANY INCIDENTAL, INDIRECT, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES (INCLUDING DAMAGES FOR LOSS OF USE, POWER, BUSINESS GOOD WILL, REVENUE OR PROFIT, NOR FOR INCREASED EXPENSES, OR BUSINESS INTERRUPTION) ARISING OUT OF OR RELATED TO THE PERFORMANCE OR NON PERFORMANCE OF THIS AGREEMENT UNLESS THE DAMAGES AROSE DUE TO A PARTY'S GROSS NEGLIGENCE OR WILLFUL BREACH OF THIS AGREEMENT."
+    ],
+    "note": "Only exclusion of consequential damages (rule 2). CUAD marks it."
+  },
+  "non_compete": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": [],
+    "note": "Section 4: ANTHEMIC may not solicit other Video App sponsors until Apr 2016; exclusivity in favor of the counterparty (rule 7)."
+  }
 }
