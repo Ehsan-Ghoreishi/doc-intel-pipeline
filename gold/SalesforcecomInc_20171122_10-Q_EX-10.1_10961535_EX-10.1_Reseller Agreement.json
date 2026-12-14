@@ -1,68 +1,75 @@
 {
  "contract_id": "SalesforcecomInc_20171122_10-Q_EX-10.1_10961535_EX-10.1_Reseller Agreement",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "salesforce.com, inc.",
+   "Salesforce.org"
+  ],
+  "quote": "by and between salesforce.com, inc., a Delaware corporation having its principal place of business at The Landmark @ One Market, Suite 300, San Francisco, California 94105 (\"SFDC\" or \"Salesforce\") and the Reseller named above",
   "_cuad_hint": [
    "Salesforce.org",
    "\"SFDC\" or \"Salesforce\"",
    "salesforce.com, inc.",
    "the Reseller named above"
-  ]
+  ],
+  "note": "reseller name comes from the signature page: Salesforce.org, a nonprofit public benefit corporation"
  },
  "agreement_date": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "form with blank signature dates; amends a Reseller Agreement dated as of August 1, 2015 (rule 10)"
  },
  "effective_date": {
-  "present": null,
+  "present": true,
   "value": null,
-  "quote": null,
+  "quote": "This Sub-Reseller Agreement is effective as of the later of the dates beneath the Parties' signatures below",
   "_cuad_hint": [
    "This Sub-Reseller Agreement is effective as of the later of the dates beneath the Parties' signatures below (\"Sub-Reseller Effective Date\"), provided, however, that the dates of the Parties' signatures are not separated by a period of time greater than ten (10) business days."
-  ]
+  ],
+  "note": "defined by the signature dates, which are blank in this form"
  },
  "expiration_date": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "renewal_term": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "governing_law": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "governing law is in the base Reseller Agreement, not in this form"
  },
  "termination_for_convenience": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "renewal_notice_period": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "liability_cap": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "non_compete": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
