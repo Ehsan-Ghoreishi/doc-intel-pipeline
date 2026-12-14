@@ -5,3 +5,6 @@ __pycache__/
 data/raw/
 data/contracts/
 data/spans/
+*.egg-info/
+__pycache__/
+.pytest_cache/
