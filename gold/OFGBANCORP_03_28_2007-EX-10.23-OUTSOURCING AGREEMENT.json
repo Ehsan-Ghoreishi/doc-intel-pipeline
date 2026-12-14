@@ -1,89 +1,103 @@
 {
- "contract_id": "OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING AGREEMENT",
- "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "Metavante Corporation",
-   "Oriental Financial Group Inc.",
-   "Customer",
-   "Metavante"
-  ]
- },
- "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "26 day of January, 2007"
-  ]
- },
- "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "26 day of January, 2007"
-  ]
- },
- "expiration_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "The term of this Agreement shall commence on the Effective Date and end on November 30, 2014 (the \"Initial Term\")."
-  ]
- },
- "renewal_term": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "Unless Customer notifies Metavante of its intent not to renew this Agreement in writing within a period of three (3) months following the Renewal Notice, this Agreement shall automatically renew at the end of the Initial Term on the same terms (including pricing terms) for one (1) twelve-month period."
-  ]
- },
- "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "The validity, construction and interpretation of this Agreement and the rights and duties of the parties hereto shall be governed by the internal laws of the State of New York, excluding its principles of conflict of laws."
-  ]
- },
- "termination_for_convenience": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "Except as may be provided in any Schedule, Metavante may, at any time, withdraw any of the Services upon providing ninety (90) days' prior written notice to Customer, provided that Metavante is withdrawing the Service(s) from its entire client base.",
-   "Customer may elect to terminate this Agreement for any reason upon six months written notice to Metavante, provided Customer shall pay Metavante the \"Termination Fee\" defined and computed in accordance with the table below."
-  ]
- },
- "renewal_notice_period": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "Unless Customer notifies Metavante of its intent not to renew this Agreement in writing within a period of three (3) months following the Renewal Notice, this Agreement shall automatically renew at the end of the Initial Term on the same terms (including pricing terms) for one (1) twelve-month period."
-  ]
- },
- "liability_cap": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "No lawsuit or other action may be brought by either party hereto, or on any claim or controversy based upon or arising in any way out of this Agreement, after two(2) years from the date on which the party knew or reasonably should have known of an event for which a cause of action arose regardless of the nature of the claim or form of action, whether in contract, tort (including negligence), or otherwise; provided, however, the foregoing limitation shall not apply to the collection of any amounts due Metavante under this Agreement.",
-   "Notwithstanding any other provision of this Agreement, Metavante's maximum liability with respect to any Professional Services performed shall be limited to the value of the Professional Services engagement giving rise to the claim for Damages.",
-   "In addition to and not in limitation of any other provision of this Article 9, each party hereby knowingly, voluntarily, and intentionally waives any right to recover from the other party, and Customer waives any right to recover from any Eligible Provider, any economic losses or damages in any action brought under tort theories, including, misrepresentation, negligence and/or strict liability, and/or relating to the quality or performance of any products or services provided by Metavante.",
-   "Independent of, severable from, and to be enforced independently of any other provision of this Agreement, NEITHER PARTY WILL BE LIABLE TO THE OTHER PARTY (NOR TO ANY PERSON CLAIMING RIGHTS DERIVED FROM THE OTHER PARTY'S RIGHTS) IN CONTRACT, TORT (INCLUDING NEGLIGENCE), OR OTHERWISE, FOR INCIDENTAL, CONSEQUENTIAL, SPECIAL, PUNITIVE, OR EXEMPLARY DAMAGES OF ANY KIND—including lost profits, loss of business, or other economic damage, and further including injury to property, AS A RESULT OF BREACH OF ANY WARRANTY OR OTHER TERM OF THIS AGREEMENT, INCLUDING ANY FAILURE OF PERFORMANCE, REGARDLESS OF WHETHER THE PARTY LIABLE OR ALLEGEDLY LIABLE WAS ADVISED, HAD OTHER REASON TO KNOW, OR IN FACT KNEW OF THE POSSIBILITY THEREOF.",
-   "Metavante's sole responsibility, and Customer's sole remedy, shall be to provide, at Metavante's expense, a conforming replacement card to the appropriate cardholder(s)."
-  ]
- },
- "non_compete": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- }
+  "contract_id": "OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING AGREEMENT",
+  "parties": {
+    "present": true,
+    "value": [
+      "Oriental Financial Group Inc.",
+      "Metavante Corporation"
+    ],
+    "quote": "by and between Oriental Financial Group Inc., a Puerto Rico financial holding company (\"Customer\"), and Metavante Corporation, a Wisconsin corporation",
+    "_cuad_hint": [
+      "Metavante Corporation",
+      "Oriental Financial Group Inc.",
+      "Customer",
+      "Metavante"
+    ]
+  },
+  "agreement_date": {
+    "present": true,
+    "value": "2007-01-26",
+    "quote": "is made as of the 26 day of January, 2007 (the \"Effective Date\")",
+    "_cuad_hint": [
+      "26 day of January, 2007"
+    ]
+  },
+  "effective_date": {
+    "present": true,
+    "value": "2007-01-26",
+    "quote": "is made as of the 26 day of January, 2007 (the \"Effective Date\")",
+    "_cuad_hint": [
+      "26 day of January, 2007"
+    ]
+  },
+  "expiration_date": {
+    "present": true,
+    "value": "2014-11-30",
+    "quote": "The term of this Agreement shall commence on the Effective Date and end on November 30, 2014 (the \"Initial Term\").",
+    "_cuad_hint": [
+      "The term of this Agreement shall commence on the Effective Date and end on November 30, 2014 (the \"Initial Term\")."
+    ]
+  },
+  "renewal_term": {
+    "present": true,
+    "value": {
+      "amount": 1,
+      "unit": "year",
+      "auto": true
+    },
+    "quote": "this Agreement shall automatically renew at the end of the Initial Term on the same terms (including pricing terms) for one (1) twelve-month period.",
+    "_cuad_hint": [
+      "Unless Customer notifies Metavante of its intent not to renew this Agreement in writing within a period of three (3) months following the Renewal Notice, this Agreement shall automatically renew at the end of the Initial Term on the same terms (including pricing terms) for one (1) twelve-month period."
+    ]
+  },
+  "governing_law": {
+    "present": true,
+    "value": "New York",
+    "quote": "shall be governed by the internal laws of the State of New York, excluding its principles of conflict of laws.",
+    "_cuad_hint": [
+      "The validity, construction and interpretation of this Agreement and the rights and duties of the parties hereto shall be governed by the internal laws of the State of New York, excluding its principles of conflict of laws."
+    ]
+  },
+  "termination_for_convenience": {
+    "present": true,
+    "value": true,
+    "quote": "Customer may elect to terminate this Agreement for any reason upon six months written notice to Metavante",
+    "_cuad_hint": [
+      "Except as may be provided in any Schedule, Metavante may, at any time, withdraw any of the Services upon providing ninety (90) days' prior written notice to Customer, provided that Metavante is withdrawing the Service(s) from its entire client base.",
+      "Customer may elect to terminate this Agreement for any reason upon six months written notice to Metavante, provided Customer shall pay Metavante the \"Termination Fee\" defined and computed in accordance with the table below."
+    ],
+    "note": "Customer only; Termination Fee applies."
+  },
+  "renewal_notice_period": {
+    "present": true,
+    "value": {
+      "amount": 3,
+      "unit": "month"
+    },
+    "quote": "Unless Customer notifies Metavante of its intent not to renew this Agreement in writing within a period of three (3) months following the Renewal Notice",
+    "_cuad_hint": [
+      "Unless Customer notifies Metavante of its intent not to renew this Agreement in writing within a period of three (3) months following the Renewal Notice, this Agreement shall automatically renew at the end of the Initial Term on the same terms (including pricing terms) for one (1) twelve-month period."
+    ],
+    "note": "Notice window runs from Metavante's Renewal Notice (sent >= 12 months before end of Initial Term)."
+  },
+  "liability_cap": {
+    "present": true,
+    "value": true,
+    "quote": "Metavante's maximum liability with respect to any Professional Services performed shall be limited to the value of the Professional Services engagement giving rise to the claim for Damages.",
+    "_cuad_hint": [
+      "No lawsuit or other action may be brought by either party hereto, or on any claim or controversy based upon or arising in any way out of this Agreement, after two(2) years from the date on which the party knew or reasonably should have known of an event for which a cause of action arose regardless of the nature of the claim or form of action, whether in contract, tort (including negligence), or otherwise; provided, however, the foregoing limitation shall not apply to the collection of any amounts due Metavante under this Agreement.",
+      "Notwithstanding any other provision of this Agreement, Metavante's maximum liability with respect to any Professional Services performed shall be limited to the value of the Professional Services engagement giving rise to the claim for Damages.",
+      "In addition to and not in limitation of any other provision of this Article 9, each party hereby knowingly, voluntarily, and intentionally waives any right to recover from the other party, and Customer waives any right to recover from any Eligible Provider, any economic losses or damages in any action brought under tort theories, including, misrepresentation, negligence and/or strict liability, and/or relating to the quality or performance of any products or services provided by Metavante.",
+      "Independent of, severable from, and to be enforced independently of any other provision of this Agreement, NEITHER PARTY WILL BE LIABLE TO THE OTHER PARTY (NOR TO ANY PERSON CLAIMING RIGHTS DERIVED FROM THE OTHER PARTY'S RIGHTS) IN CONTRACT, TORT (INCLUDING NEGLIGENCE), OR OTHERWISE, FOR INCIDENTAL, CONSEQUENTIAL, SPECIAL, PUNITIVE, OR EXEMPLARY DAMAGES OF ANY KIND—including lost profits, loss of business, or other economic damage, and further including injury to property, AS A RESULT OF BREACH OF ANY WARRANTY OR OTHER TERM OF THIS AGREEMENT, INCLUDING ANY FAILURE OF PERFORMANCE, REGARDLESS OF WHETHER THE PARTY LIABLE OR ALLEGEDLY LIABLE WAS ADVISED, HAD OTHER REASON TO KNOW, OR IN FACT KNEW OF THE POSSIBILITY THEREOF.",
+      "Metavante's sole responsibility, and Customer's sole remedy, shall be to provide, at Metavante's expense, a conforming replacement card to the appropriate cardholder(s)."
+    ],
+    "note": "Also 9.4: 2-year limit on bringing claims."
+  },
+  "non_compete": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": [],
+    "note": "Section 7.3: Customer must use Metavante as sole provider; exclusivity in favor of the counterparty (rule 7)."
+  }
 }
