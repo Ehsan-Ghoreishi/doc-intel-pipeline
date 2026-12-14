@@ -1,69 +1,73 @@
 {
- "contract_id": "ThriventVariableInsuranceAccountB_20190701_N-6_EX-99.D(IV)_11720968_EX-99.D(IV)_Endorsement Agreement",
- "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "Thrivent Financial for Lutherans"
-  ]
- },
- "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "July 1, 2019"
-  ]
- },
- "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "July 1, 2019"
-  ]
- },
- "expiration_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "renewal_term": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "termination_for_convenience": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "renewal_notice_period": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "liability_cap": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "non_compete": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- }
+  "contract_id": "ThriventVariableInsuranceAccountB_20190701_N-6_EX-99.D(IV)_11720968_EX-99.D(IV)_Endorsement Agreement",
+  "parties": {
+    "present": true,
+    "value": [
+      "Thrivent Financial for Lutherans"
+    ],
+    "quote": "Thrivent Financial for Lutherans now has all obligations under this contract.",
+    "_cuad_hint": [
+      "Thrivent Financial for Lutherans"
+    ],
+    "note": "Insurance endorsement; Thrivent Life Insurance Company was dissolved and is not a party."
+  },
+  "agreement_date": {
+    "present": true,
+    "value": "2019-07-01",
+    "quote": "Effective Date: July 1, 2019",
+    "_cuad_hint": [
+      "July 1, 2019"
+    ],
+    "note": "Only date in the text (rule 10: endorsement date used)."
+  },
+  "effective_date": {
+    "present": true,
+    "value": "2019-07-01",
+    "quote": "Effective Date: July 1, 2019",
+    "_cuad_hint": [
+      "July 1, 2019"
+    ]
+  },
+  "expiration_date": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "renewal_term": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "governing_law": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "termination_for_convenience": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "renewal_notice_period": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "liability_cap": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "non_compete": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  }
 }
