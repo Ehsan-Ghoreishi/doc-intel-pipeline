@@ -1,0 +1,414 @@
+[
+ {
+  "id": "e1",
+  "format": "absolute date",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. The term of this Agreement shall end on March 31, 2023, unless terminated earlier.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2023-03-31"
+   },
+   "renewal_term": {
+    "present": false,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "e2",
+  "format": "absolute date, day-first",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. This Agreement expires on 31 October 2024.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2024-10-31"
+   },
+   "renewal_term": {
+    "present": false,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "e3",
+  "format": "relative years",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. The term of this Agreement is five (5) years from the Effective Date.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2026-01-01"
+   },
+   "renewal_term": {
+    "present": false,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "e4",
+  "format": "relative years, other anchor",
+  "text": "This Agreement is made as of January 20, 2020 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. The term of this Agreement is five (5) years from the Effective Date.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2025-01-20"
+   },
+   "renewal_term": {
+    "present": false,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "e5",
+  "format": "relative months",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. The initial term shall be eighteen (18) months commencing on the Effective Date.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2022-07-01"
+   },
+   "renewal_term": {
+    "present": false,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "e6",
+  "format": "anniversary",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. This Agreement continues until the third anniversary of the Effective Date.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2024-01-01"
+   },
+   "renewal_term": {
+    "present": false,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "e7",
+  "format": "indefinite",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. This Agreement shall become effective on the Effective Date and continue in force for an indefinite term unless terminated under Section 9.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": null
+   },
+   "renewal_term": {
+    "present": false,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "e8",
+  "format": "until terminated",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. This Agreement commences on the Effective Date and continues until terminated as provided below.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": null
+   },
+   "renewal_term": {
+    "present": false,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "e9",
+  "format": "relative, blank anchor",
+  "text": "This Agreement is made between Alpha Corp. and Beta LLC on the date written below.\n\n1. Term. This Agreement commences on the ____ day of ________, 20__ and continues for a period of two (2) years.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": null
+   },
+   "renewal_term": {
+    "present": false,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "e10",
+  "format": "event-based, no date",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. This Agreement terminates automatically upon the termination of Alpha's Participation Agreement with the Funds.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": null
+   },
+   "renewal_term": {
+    "present": false,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "e11",
+  "format": "event plus date",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. This Agreement commences on the Effective Date and terminates on August 2, 2021 upon completion of the Event.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2021-08-02"
+   },
+   "renewal_term": {
+    "present": false,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "e12",
+  "format": "no term stated",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Services. Beta shall perform the services described in Exhibit A. Fees are due net thirty days.",
+  "expected": {
+   "expiration_date": {
+    "present": false,
+    "value": null
+   },
+   "renewal_term": {
+    "present": false,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "r1",
+  "format": "initial term + auto renewal",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. The initial term is three (3) years from the Effective Date. Thereafter this Agreement renews automatically for successive one (1) year terms unless either party gives written notice of non-renewal at least ninety (90) days before the end of the then-current term.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2024-01-01"
+   },
+   "renewal_term": {
+    "present": true,
+    "value": {
+     "amount": 1,
+     "unit": "year",
+     "auto": true
+    }
+   },
+   "renewal_notice_period": {
+    "present": true,
+    "value": {
+     "amount": 90,
+     "unit": "day"
+    }
+   }
+  }
+ },
+ {
+  "id": "r2",
+  "format": "auto renewal, months notice",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. The initial term ends on December 31, 2025 and will automatically renew for additional periods of five (5) years unless one party notifies the other of its intention not to renew no less than 12 months prior to the expiration of the then-current term.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2025-12-31"
+   },
+   "renewal_term": {
+    "present": true,
+    "value": {
+     "amount": 5,
+     "unit": "year",
+     "auto": true
+    }
+   },
+   "renewal_notice_period": {
+    "present": true,
+    "value": {
+     "amount": 12,
+     "unit": "month"
+    }
+   }
+  }
+ },
+ {
+  "id": "r3",
+  "format": "renewal only by agreement",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. The initial term ends on June 30, 2024. Thereafter this Agreement shall renew only upon the mutual written agreement of the parties for up to three additional renewal terms of one year each.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2024-06-30"
+   },
+   "renewal_term": {
+    "present": true,
+    "value": {
+     "amount": 1,
+     "unit": "year",
+     "auto": false
+    }
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "r4",
+  "format": "extension by agreement (not a renewal)",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. The initial term ends on June 30, 2024. The term may be extended for an additional two year period with the written consent of both parties.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2024-06-30"
+   },
+   "renewal_term": {
+    "present": false,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "r5",
+  "format": "several renewal options",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. The initial term ends on June 30, 2024. Customer may renew this Agreement for either one (1) year or three (3) years, at Customer's option.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2024-06-30"
+   },
+   "renewal_term": {
+    "present": true,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "r6",
+  "format": "weeks notice",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. The initial term ends on June 30, 2024 and renews automatically for one (1) year on each renewal date unless one party terminates by registered letter at least six (6) weeks prior to the renewal date.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2024-06-30"
+   },
+   "renewal_term": {
+    "present": true,
+    "value": {
+     "amount": 1,
+     "unit": "year",
+     "auto": true
+    }
+   },
+   "renewal_notice_period": {
+    "present": true,
+    "value": {
+     "amount": 6,
+     "unit": "week"
+    }
+   }
+  }
+ },
+ {
+  "id": "r7",
+  "format": "termination notice is not renewal notice",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. The initial term ends on June 30, 2024. Either party may terminate this Agreement at any time upon thirty (30) days' written notice.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2024-06-30"
+   },
+   "renewal_term": {
+    "present": false,
+    "value": null
+   },
+   "renewal_notice_period": {
+    "present": false,
+    "value": null
+   }
+  }
+ },
+ {
+  "id": "r8",
+  "format": "notice window after renewal notice",
+  "text": "This Agreement is made as of January 1, 2021 (the \"Effective Date\") between Alpha Corp. (\"Alpha\") and Beta LLC (\"Beta\").\n\n1. Term. The initial term ends on June 30, 2024. Alpha will send a renewal notice twelve months before expiry. Unless Beta notifies Alpha of its intent not to renew within three (3) months following the renewal notice, this Agreement renews automatically for one (1) year.",
+  "expected": {
+   "expiration_date": {
+    "present": true,
+    "value": "2024-06-30"
+   },
+   "renewal_term": {
+    "present": true,
+    "value": {
+     "amount": 1,
+     "unit": "year",
+     "auto": true
+    }
+   },
+   "renewal_notice_period": {
+    "present": true,
+    "value": {
+     "amount": 3,
+     "unit": "month"
+    }
+   }
+  }
+ }
+]
