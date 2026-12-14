@@ -1,80 +1,97 @@
 {
  "contract_id": "LEGACYTECHNOLOGYHOLDINGS,INC_12_09_2005-EX-10.2-DISTRIBUTOR AGREEMENT",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "LifeUSA/Envision Health, Inc.",
+   "Sierra Mountain Minerals, Inc."
+  ],
+  "quote": "by and between LifeUSA/ Envision Health, Inc., a corporation (hereinafter collectively \"ENVISION\"), and Sierra Mountain Minerals, Inc., a Canadian company (hereinafter \"SIERRA\")",
   "_cuad_hint": [
    "SIERRA",
    "ENVISION",
    "Sierra Mountain Minerals, Inc.",
    "LifeUSA/  Envision  Health,  Inc."
-  ]
+  ],
+  "note": "short names in the text: ENVISION and SIERRA"
  },
  "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2005-12-08",
+  "quote": "shall be effective as of _Dec. 8, 2005 (hereinafter \"Effective Date\")",
   "_cuad_hint": [
    "Dec. 8, 2005"
-  ]
+  ],
+  "note": "no separate signing date"
  },
  "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2005-12-08",
+  "quote": "shall be effective as of _Dec. 8, 2005 (hereinafter \"Effective Date\")",
   "_cuad_hint": [
    "Dec. 8, 2005"
   ]
  },
  "expiration_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2007-12-08",
+  "quote": "The term of this Agreement shall be two (2) years from the Effective Date with automatic annual renewals thereafter provided either party does not provide sixty (60) days notice of termination prior to the renewal date or the Agreement is not otherwise terminated as set forth in Section 8.",
   "_cuad_hint": [
    "The  term of this  Agreement  shall  be two (2)  years  from the          Effective  Date with  automatic  annual  renewals  thereafter  provided          either  party does not provide  sixty (60) days  notice of  termination          prior to the renewal date or the Agreement is not otherwise  terminated          as set forth in Section 8."
-  ]
+  ],
+  "note": "initial term end; the agreement then renews yearly unless notice is given"
  },
  "renewal_term": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": {
+   "amount": 1,
+   "unit": "years",
+   "auto": true
+  },
+  "quote": "with automatic annual renewals thereafter",
   "_cuad_hint": [
    "The  term of this  Agreement  shall  be two (2)  years  from the          Effective  Date with  automatic  annual  renewals  thereafter  provided          either  party does not provide  sixty (60) days  notice of  termination          prior to the renewal date or the Agreement is not otherwise  terminated          as set forth in Section 8."
   ]
  },
  "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "Colorado",
+  "quote": "its interpretation, construction, and the remedies for its enforcement or breach are to be applied pursuant to and in accordance with the laws of the State of Colorado.",
   "_cuad_hint": [
    "This Agreement is deemed to have been entered into  in the State          of Colorado,  and its  interpretation,  construction,  and the remedies          for its  enforcement  or breach  are to be applied  pursuant  to and in          accordance with the laws of the State of Colorado."
   ]
  },
  "termination_for_convenience": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "section 8: breach, bankruptcy, confidentiality breach, legislative interference, force majeure"
  },
  "renewal_notice_period": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": {
+   "amount": 60,
+   "unit": "days"
+  },
+  "quote": "provided either party does not provide sixty (60) days notice of termination prior to the renewal date",
   "_cuad_hint": [
    "The  term of this  Agreement  shall  be two (2)  years  from the          Effective  Date with  automatic  annual  renewals  thereafter  provided          either  party does not provide  sixty (60) days  notice of  termination          prior to the renewal date or the Agreement is not otherwise  terminated          as set forth in Section 8."
-  ]
+  ],
+  "note": "same sentence as the term and the renewal; notice prevents the renewal"
  },
  "liability_cap": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "insurance minimums ($2M general, $5M product liability) are not a cap"
  },
  "non_compete": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
-  "_cuad_hint": []
+  "_cuad_hint": [],
+  "note": "exclusive purchase obligation is supply exclusivity (rule 7); clause 14 only bars using proprietary information competitively"
  }
 }
