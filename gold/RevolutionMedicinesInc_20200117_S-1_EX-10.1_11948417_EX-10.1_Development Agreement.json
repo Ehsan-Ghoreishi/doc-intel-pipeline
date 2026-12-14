@@ -1,85 +1,94 @@
 {
  "contract_id": "RevolutionMedicinesInc_20200117_S-1_EX-10.1_11948417_EX-10.1_Development Agreement",
  "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": [
+   "Revolution Medicines, Inc.",
+   "Aventis, Inc."
+  ],
+  "quote": "by and between Revolution Medicines, Inc., a corporation organized and existing under the laws of Delaware, having its principal place of business at 700 Saginaw Dr. Redwood City, CA 94063, USA (\"RevMed\"), and Aventis, Inc., a corporation organized and existing under the laws of Pennsylvania, having offices at 55 Corporate Drive, Bridgewater, NJ 08807 (\"Sanofi\")",
   "_cuad_hint": [
    "Sanofi",
    "Sanofi and RevMed are referred to in this Agreement individually as a \"Party\" and collectively as the \"Parties.\"",
    "Revolution Medicines, Inc.",
    "Aventis, Inc.",
    "RevMed"
-  ]
+  ],
+  "note": "legal name is Aventis, Inc.; the contract calls it 'Sanofi' throughout"
  },
  "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "2018-06-08",
+  "quote": "is entered into as of June 8, 2018 (the \"Execution Date\")",
   "_cuad_hint": [
    "June 8, 2018"
   ]
  },
  "effective_date": {
-  "present": null,
+  "present": true,
   "value": null,
-  "quote": null,
+  "quote": "The term of this Agreement shall commence upon the Effective Date",
   "_cuad_hint": [
    "June 8, 2018"
-  ]
+  ],
+  "note": "Effective Date is a defined term tied to antitrust clearance (section 3.8), separate from the Execution Date; no fixed date in the text; CUAD labels the Execution Date"
  },
  "expiration_date": {
-  "present": null,
+  "present": true,
   "value": null,
-  "quote": null,
+  "quote": "The term of this Agreement shall commence upon the Effective Date and, unless earlier terminated pursuant to this Article XII, shall continue in full force and effect until the expiration of Sanofi's payment obligations under Article IX or the Profit/Loss Share Agreement, whichever is later",
   "_cuad_hint": [
    "The term of this Agreement shall commence upon the Effective Date and, unless earlier terminated pursuant to this Article XII, shall continue in full force and effect until the expiration of Sanofi's payment obligations under Article IX or the Profit/Loss Share Agreement, whichever is later (the \"Term\")."
-  ]
+  ],
+  "note": "event-based end"
  },
  "renewal_term": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": "New York",
+  "quote": "This Agreement shall be governed by and construed in accordance with the laws of the State of New York without reference to any rules of conflict of laws.",
   "_cuad_hint": [
    "This Agreement shall be governed by and construed in accordance with the laws of the State of New York without reference to any rules of conflict of laws.",
    "This Letter shall be governed by and construed in accordance with the laws of the State of New York without reference to any rules of conflict of laws."
   ]
  },
  "termination_for_convenience": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": true,
+  "quote": "Sanofi may terminate this Agreement (A) in its entirety by providing [***] written notice of termination to RevMed or (B) on a country-by-country or Product-by-Product basis by providing [***] written notice of termination to RevMed",
   "_cuad_hint": [
    "Sanofi may terminate this Agreement (A) in its entirety by providing [***] written notice of termination to RevMed or (B) on a country-by-country or Product-by-Product basis by providing [***] written notice of termination to RevMed; provided that if Sanofi desires to terminate this Agreement under this Section 12.2(a)(i)B only with respect to the U.S. (for all Products or one or more Products), Sanofi shall provide [***] written notice of termination to RevMed."
-  ]
+  ],
+  "note": "section 12.2(a)(i), Sanofi only; notice period redacted"
  },
  "renewal_notice_period": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": []
  },
  "liability_cap": {
-  "present": null,
+  "present": false,
   "value": null,
   "quote": null,
   "_cuad_hint": [
    "NEITHER PARTY SHALL BE LIABLE TO THE OTHER FOR ANY SPECIAL, CONSEQUENTIAL, INCIDENTAL, PUNITIVE, OR INDIRECT DAMAGES OR LOST PROFITS ARISING FROM OR RELATING TO ANY BREACH OF THIS AGREEMENT, REGARDLESS OF ANY NOTICE OF THE POSSIBILITY OF SUCH DAMAGES."
-  ]
+  ],
+  "note": "only excludes special, consequential, incidental, punitive and indirect damages and lost profits"
  },
  "non_compete": {
-  "present": null,
-  "value": null,
-  "quote": null,
+  "present": true,
+  "value": true,
+  "quote": "RevMed shall not, shall cause its Affiliates not to, conduct or agree to conduct, outside of the Collaboration, on its own or together with one or more Third Parties, the Research, Development or Commercialization of any product that contains a SHP2 Inhibitor",
   "_cuad_hint": [
    "If after [***]: (i) Sanofi or its Affiliates, alone or with or through a Third Party, develop, manufacture or commercialize a Competing Product and (ii) Sanofi or its Affiliates have not commenced a Registrational Clinical Trial for a Product prior to commencing the activities in Section 12.2(d)(i), RevMed may terminate this Agreement effective [***] after it delivers written notice to Sanofi that it is exercising its rights under this Section 12.2(d) unless Sanofi elects in writing within such [***] period to [***].",
    "Except pursuant to or as expressly permitted by this Agreement, RevMed shall not, shall cause its Affiliates not to, conduct or agree to conduct, outside of the Collaboration, on its own or together with one or more Third Parties, the Research, Development or Commercialization of any product that contains a SHP2 Inhibitor, including any SHP1-SHP2 Dual Inhibitor that [***]. For purposes of this Section, [***]."
-  ]
+  ],
+  "note": "binds RevMed only (rule 7); the second CUAD span is a termination right for RevMed if Sanofi develops a competing product"
  }
 }
