@@ -1,0 +1,51 @@
+"""Run pipeline A on a split.
+
+  uv run python scripts/run_pipeline_a.py --split dev --limit 3 --run a_v1_dev_smoke
+
+Needs ANTHROPIC_API_KEY in your shell. Writes runs/<run>/<id>.json and runs/<run>/summary.json.
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from docintel.pipeline_a import DEFAULT_MODEL, extract
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--split", choices=["dev", "test"], default="dev")
+ap.add_argument("--limit", type=int, default=None)
+ap.add_argument("--run", required=True)
+ap.add_argument("--prompt", default="a_v1")
+ap.add_argument("--model", default=DEFAULT_MODEL)
+args = ap.parse_args()
+
+import anthropic  # imported late so tests do not need it
+
+client = anthropic.Anthropic()
+ids = json.load(open("data/split.json"))[args.split]
+if args.limit:
+    ids = ids[: args.limit]
+out = Path("runs") / args.run
+out.mkdir(parents=True, exist_ok=True)
+
+summary = {"model": args.model, "prompt": args.prompt, "split": args.split, "n": len(ids),
+           "ok": 0, "failed": {}, "input_tokens": 0, "output_tokens": 0}
+for i, cid in enumerate(ids, 1):
+    path = out / f"{cid}.json"
+    if path.exists():
+        r = json.load(open(path))
+    else:
+        text = Path(f"data/contracts/{cid}.txt").read_text(errors="replace")
+        res = extract(cid, text, client, model=args.model, prompt_name=args.prompt)
+        r = res.__dict__
+        path.write_text(json.dumps(r, indent=2, ensure_ascii=False))
+    summary["input_tokens"] += r["usage"].get("input_tokens", 0)
+    summary["output_tokens"] += r["usage"].get("output_tokens", 0)
+    if r["error"]:
+        summary["failed"][cid] = r["error"][:200]
+    else:
+        summary["ok"] += 1
+    print(f"[{i}/{len(ids)}] {'OK ' if not r['error'] else 'ERR'} {cid[:60]}", file=sys.stderr)
+(out / "summary.json").write_text(json.dumps(summary, indent=2))
+print(json.dumps({k: v for k, v in summary.items() if k != "failed"}, indent=2))
+print("failed:", len(summary["failed"]))
