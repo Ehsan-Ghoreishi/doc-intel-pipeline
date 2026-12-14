@@ -28,23 +28,32 @@ def _norm_unit(v):
     return v
 
 
+def _positive(v: int) -> int:
+    # Checked here, not as a JSON-schema bound: structured outputs reject numeric bounds.
+    if v <= 0:
+        raise ValueError("amount must be > 0")
+    return v
+
+
 class RenewalTerm(BaseModel):
     """Length of each renewal period. auto=True: renews without a new agreement."""
     model_config = ConfigDict(extra="forbid")
-    amount: int = PField(gt=0)
+    amount: int
     unit: Unit
     auto: bool
 
     _unit = field_validator("unit", mode="before")(_norm_unit)
+    _amt = field_validator("amount")(_positive)
 
 
 class NoticePeriod(BaseModel):
     """Notice needed to prevent renewal."""
     model_config = ConfigDict(extra="forbid")
-    amount: int = PField(gt=0)
+    amount: int
     unit: Unit
 
     _unit = field_validator("unit", mode="before")(_norm_unit)
+    _amt = field_validator("amount")(_positive)
 
 
 _ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")

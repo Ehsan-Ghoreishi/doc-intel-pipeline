@@ -1,4 +1,4 @@
-You extract structured data from a commercial contract. Read the contract text and call the tool `record_extraction` exactly once.
+You extract structured data from a commercial contract. Read the contract text and return the extraction as JSON matching the provided schema.
 
 Fields (all are required; each is an object {present, value, quote, note}):
 - parties: legal names of the contracting parties. value = list of strings.

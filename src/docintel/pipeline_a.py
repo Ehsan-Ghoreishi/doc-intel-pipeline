@@ -1,4 +1,4 @@
-"""Pipeline A: contract text -> LLM (forced tool call) -> validated ContractExtraction.
+"""Pipeline A: contract text -> LLM (structured output) -> validated ContractExtraction.
 
 The CUAD release has plain text only, so "OCR output" here is that text.
 """
@@ -15,18 +15,18 @@ from .schema import ContractExtraction
 
 PROMPT_DIR = Path(__file__).resolve().parents[2] / "prompts"
 DEFAULT_MODEL = os.environ.get("DOCINTEL_MODEL", "claude-sonnet-5-5")
-TOOL_NAME = "record_extraction"
 
 
-def tool_definition() -> dict:
-    schema = ContractExtraction.model_json_schema()
+def output_schema() -> dict:
+    """JSON schema for structured outputs (SDK strips what the API does not support)."""
+    import anthropic
+
+    schema = anthropic.transform_schema(ContractExtraction)
     # contract_id is filled by us, not the model.
     schema["properties"].pop("contract_id", None)
-    return {
-        "name": TOOL_NAME,
-        "description": "Record the fields extracted from the contract.",
-        "input_schema": schema,
-    }
+    if "contract_id" in schema.get("required", []):
+        schema["required"].remove("contract_id")
+    return schema
 
 
 def build_messages(contract_text: str) -> list[dict]:
@@ -50,19 +50,23 @@ def extract(contract_id: str, text: str, client, model: str = DEFAULT_MODEL,
     try:
         resp = client.messages.create(
             model=model,
-            max_tokens=4096,
+            max_tokens=16000,
             system=system,
-            tools=[tool_definition()],
-            tool_choice={"type": "tool", "name": TOOL_NAME},
+            output_config={"effort": "medium", "format": {"type": "json_schema", "schema": output_schema()}},
             messages=build_messages(text),
         )
     except Exception as e:  # network, rate limit, context length
         return Result(contract_id, error=f"api:{type(e).__name__}:{e}")
     usage = {"input_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens}
-    block = next((b for b in resp.content if getattr(b, "type", "") == "tool_use"), None)
+    if getattr(resp, "stop_reason", None) in ("refusal", "max_tokens"):
+        return Result(contract_id, usage=usage, error=f"stop:{resp.stop_reason}")
+    block = next((b for b in resp.content if getattr(b, "type", "") == "text"), None)
     if block is None:
-        return Result(contract_id, usage=usage, error="no_tool_call")
-    raw = dict(block.input)
+        return Result(contract_id, usage=usage, error="no_text_block")
+    try:
+        raw = json.loads(block.text)
+    except json.JSONDecodeError as e:
+        return Result(contract_id, usage=usage, error=f"json:{e}")
     try:
         parsed = ContractExtraction.model_validate({**raw, "contract_id": contract_id})
     except ValidationError as e:
