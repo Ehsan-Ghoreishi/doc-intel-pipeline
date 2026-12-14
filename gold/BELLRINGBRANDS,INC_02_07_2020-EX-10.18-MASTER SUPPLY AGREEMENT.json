@@ -1,85 +1,98 @@
 {
- "contract_id": "BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT",
- "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "Premier Nutrition Company, LLC",
-   "\"Supplier\" or \"Fonterra\"",
-   "Fonterra (USA) Inc.",
-   "each a \"Party\", collectively \"Parties\"",
-   "\"Buyer\" or \"PNC\""
-  ]
- },
- "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "31 October 2019"
-  ]
- },
- "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "31 October 2019"
-  ]
- },
- "expiration_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "This Agreement will commence on the Effective Date and continue for an Initial Term of five (5) years, and will automatically renew for additional periods of five (5) years unless one Party notifies the other of its intention not to renew, no less than 12 months prior to the expiration of the then-current term, unless terminated as permitted under this Agreement."
-  ]
- },
- "renewal_term": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "This Agreement will commence on the Effective Date and continue for an Initial Term of five (5) years, and will automatically renew for additional periods of five (5) years unless one Party notifies the other of its intention not to renew, no less than 12 months prior to the expiration of the then-current term, unless terminated as permitted under this Agreement."
-  ]
- },
- "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "This Agreement will be governed by the laws of the State of Delaware without regard to its conflicts of law principles."
-  ]
- },
- "termination_for_convenience": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "renewal_notice_period": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "This Agreement will commence on the Effective Date and continue for an Initial Term of five (5) years, and will automatically renew for additional periods of five (5) years unless one Party notifies the other of its intention not to renew, no less than 12 months prior to the expiration of the then-current term, unless terminated as permitted under this Agreement."
-  ]
- },
- "liability_cap": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "The maximum liability of one Party to the other Party and its affiliates in relation to this Agreement will be [***] (\"Liability Cap\"), provided however that:",
-   "9.1.1 The Liability Cap will not apply to any (1) material confidentiality breach under Section 5, and/or (2) indemnification obligations under Section 7.1. 9.1.2 The Liability Cap will not apply to intentional misconduct and/or gross negligence.",
-   "Except for a Party's gross negligence or intentional acts or omissions and its obligations of indemnity under this Agreement, under no circumstances will either Party be liable to the other Party for [***]."
-  ]
- },
- "non_compete": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- }
+  "contract_id": "BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT",
+  "parties": {
+    "present": true,
+    "value": [
+      "Premier Nutrition Company, LLC",
+      "Fonterra (USA) Inc."
+    ],
+    "quote": "by and between Premier Nutrition Company, LLC, a Delaware limited liability company",
+    "_cuad_hint": [
+      "Premier Nutrition Company, LLC",
+      "\"Supplier\" or \"Fonterra\"",
+      "Fonterra (USA) Inc.",
+      "each a \"Party\", collectively \"Parties\"",
+      "\"Buyer\" or \"PNC\""
+    ]
+  },
+  "agreement_date": {
+    "present": true,
+    "value": "2019-10-31",
+    "quote": "is made as of 31 October 2019 (\"Effective Date\")",
+    "_cuad_hint": [
+      "31 October 2019"
+    ]
+  },
+  "effective_date": {
+    "present": true,
+    "value": "2019-10-31",
+    "quote": "is made as of 31 October 2019 (\"Effective Date\")",
+    "_cuad_hint": [
+      "31 October 2019"
+    ]
+  },
+  "expiration_date": {
+    "present": true,
+    "value": "2024-10-31",
+    "quote": "This Agreement will commence on the Effective Date and continue for an Initial Term of five (5) years",
+    "_cuad_hint": [
+      "This Agreement will commence on the Effective Date and continue for an Initial Term of five (5) years, and will automatically renew for additional periods of five (5) years unless one Party notifies the other of its intention not to renew, no less than 12 months prior to the expiration of the then-current term, unless terminated as permitted under this Agreement."
+    ],
+    "note": "End of initial term (Effective Date + 5 years); auto-renews per 6.1."
+  },
+  "renewal_term": {
+    "present": true,
+    "value": {
+      "amount": 5,
+      "unit": "year",
+      "auto": true
+    },
+    "quote": "will automatically renew for additional periods of five (5) years",
+    "_cuad_hint": [
+      "This Agreement will commence on the Effective Date and continue for an Initial Term of five (5) years, and will automatically renew for additional periods of five (5) years unless one Party notifies the other of its intention not to renew, no less than 12 months prior to the expiration of the then-current term, unless terminated as permitted under this Agreement."
+    ]
+  },
+  "governing_law": {
+    "present": true,
+    "value": "Delaware",
+    "quote": "This Agreement will be governed by the laws of the State of Delaware without regard to its conflicts of law principles.",
+    "_cuad_hint": [
+      "This Agreement will be governed by the laws of the State of Delaware without regard to its conflicts of law principles."
+    ]
+  },
+  "termination_for_convenience": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": [],
+    "note": "Sections 6.2-6.3 are breach/insolvency only."
+  },
+  "renewal_notice_period": {
+    "present": true,
+    "value": {
+      "amount": 12,
+      "unit": "month"
+    },
+    "quote": "unless one Party notifies the other of its intention not to renew, no less than 12 months prior to the expiration of the then-current term",
+    "_cuad_hint": [
+      "This Agreement will commence on the Effective Date and continue for an Initial Term of five (5) years, and will automatically renew for additional periods of five (5) years unless one Party notifies the other of its intention not to renew, no less than 12 months prior to the expiration of the then-current term, unless terminated as permitted under this Agreement."
+    ]
+  },
+  "liability_cap": {
+    "present": true,
+    "value": true,
+    "quote": "The maximum liability of one Party to the other Party and its affiliates in relation to this Agreement will be [***] (\"Liability Cap\")",
+    "_cuad_hint": [
+      "The maximum liability of one Party to the other Party and its affiliates in relation to this Agreement will be [***] (\"Liability Cap\"), provided however that:",
+      "9.1.1 The Liability Cap will not apply to any (1) material confidentiality breach under Section 5, and/or (2) indemnification obligations under Section 7.1. 9.1.2 The Liability Cap will not apply to intentional misconduct and/or gross negligence.",
+      "Except for a Party's gross negligence or intentional acts or omissions and its obligations of indemnity under this Agreement, under no circumstances will either Party be liable to the other Party for [***]."
+    ]
+  },
+  "non_compete": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": [],
+    "note": "Section 1.8: agreement is nonexclusive."
+  }
 }
