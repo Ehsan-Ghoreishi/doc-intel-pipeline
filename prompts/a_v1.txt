@@ -15,5 +15,6 @@ Fields (all are required; each is an object {present, value, quote, note}):
 Rules:
 - If the contract does not state a field, set present=false, value=null, quote=null.
 - If present=true, quote must be a sentence or phrase copied verbatim from the contract.
-- If the field exists but its value cannot be computed (for example a date left blank), set present=true, value=null and still give the quote.
+- For dates, expiration and renewal fields only: if the field exists but its value cannot be computed (for example a date left blank), set present=true, value=null and still give the quote.
+- For parties, governing_law and the true/false clause fields, present=true always needs a value. If the contract only refers to another document without naming a jurisdiction, set governing_law present=false.
 - Never guess. Do not use outside knowledge.
