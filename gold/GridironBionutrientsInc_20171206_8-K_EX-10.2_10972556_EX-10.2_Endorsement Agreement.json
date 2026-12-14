@@ -1,75 +1,82 @@
 {
- "contract_id": "GridironBionutrientsInc_20171206_8-K_EX-10.2_10972556_EX-10.2_Endorsement Agreement",
- "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "National Football League Alumni - Northern California Chapter",
-   "Gridiron BioNutrients™",
-   "National Football League Alumni, Inc",
-   "(\"NFLA\")",
-   "Food For Athletes, Inc",
-   "(collectively the \"Company\").",
-   "(\"NFLA-NC\")"
-  ]
- },
- "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "November 7, 2017"
-  ]
- },
- "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "November 7, 2017"
-  ]
- },
- "expiration_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "renewal_term": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "termination_for_convenience": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "renewal_notice_period": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "liability_cap": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "non_compete": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- }
+  "contract_id": "GridironBionutrientsInc_20171206_8-K_EX-10.2_10972556_EX-10.2_Endorsement Agreement",
+  "parties": {
+    "present": true,
+    "value": [
+      "National Football League Alumni - Northern California Chapter",
+      "National Football League Alumni, Inc.",
+      "Food For Athletes, Inc.",
+      "Gridiron BioNutrients"
+    ],
+    "quote": "National Football League Alumni - Northern California Chapter (\"NFLA-NC\"), a charitable corporation organized under the laws of California",
+    "_cuad_hint": [
+      "National Football League Alumni - Northern California Chapter",
+      "Gridiron BioNutrients™",
+      "National Football League Alumni, Inc",
+      "(\"NFLA\")",
+      "Food For Athletes, Inc",
+      "(collectively the \"Company\").",
+      "(\"NFLA-NC\")"
+    ],
+    "note": "Addendum; 'Company' is written 'Food For Athletes, Inc. / Gridiron BioNutrients'."
+  },
+  "agreement_date": {
+    "present": true,
+    "value": "2017-11-07",
+    "quote": "is made and effective November 7, 2017",
+    "_cuad_hint": [
+      "November 7, 2017"
+    ],
+    "note": "Addendum date (rule 10). Signed Nov 22, 2017; base agreement dated Oct 30, 2017."
+  },
+  "effective_date": {
+    "present": true,
+    "value": "2017-11-07",
+    "quote": "is made and effective November 7, 2017",
+    "_cuad_hint": [
+      "November 7, 2017"
+    ]
+  },
+  "expiration_date": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "renewal_term": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "governing_law": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "termination_for_convenience": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "renewal_notice_period": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "liability_cap": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "non_compete": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  }
 }
