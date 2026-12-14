@@ -1,79 +1,84 @@
 {
- "contract_id": "NYLIACVARIABLEANNUITYSEPARATEACCOUNTIII_04_10_2020-EX-99.8.KK-SERVICE AGREEMENT",
- "parties": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "NEW YORK LIFE INSURANCE AND ANNUITY CORPORATION",
-   "FIDELITY INVESTMENTS INSTITUTIONAL OPERATIONS COMPANY, INC.",
-   "Company",
-   "FIIOC"
-  ]
- },
- "agreement_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "1st day of January, 1998"
-  ]
- },
- "effective_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "1st day of January, 1998"
-  ]
- },
- "expiration_date": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "This Agreement shall terminate immediately and automatically upon the termination of Company's Participation Agreement(s) with the Funds, and in such event no notice need be given hereunder."
-  ]
- },
- "renewal_term": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "governing_law": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "This Agreement shall be construed and the provisions hereof interpreted under and in accordance with the laws of the Commonwealth of Massachusetts."
-  ]
- },
- "termination_for_convenience": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": [
-   "FIIOC may terminate this Agreement at any time upon ninety (90) days' written notice to Company.",
-   "This Agreement may be terminated by Company at any time upon written notice to FIIOC."
-  ]
- },
- "renewal_notice_period": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "liability_cap": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- },
- "non_compete": {
-  "present": null,
-  "value": null,
-  "quote": null,
-  "_cuad_hint": []
- }
+  "contract_id": "NYLIACVARIABLEANNUITYSEPARATEACCOUNTIII_04_10_2020-EX-99.8.KK-SERVICE AGREEMENT",
+  "parties": {
+    "present": true,
+    "value": [
+      "Fidelity Investments Institutional Operations Company, Inc.",
+      "New York Life Insurance and Annuity Corporation"
+    ],
+    "quote": "by and between FIDELITY INVESTMENTS INSTITUTIONAL OPERATIONS COMPANY, INC. (\"FIIOC\") and NEW YORK LIFE INSURANCE AND ANNUITY CORPORATION (\"Company\")",
+    "_cuad_hint": [
+      "NEW YORK LIFE INSURANCE AND ANNUITY CORPORATION",
+      "FIDELITY INVESTMENTS INSTITUTIONAL OPERATIONS COMPANY, INC.",
+      "Company",
+      "FIIOC"
+    ]
+  },
+  "agreement_date": {
+    "present": true,
+    "value": "1998-01-01",
+    "quote": "entered into and effective as of the 1st day of January, 1998",
+    "_cuad_hint": [
+      "1st day of January, 1998"
+    ]
+  },
+  "effective_date": {
+    "present": true,
+    "value": "1998-01-01",
+    "quote": "entered into and effective as of the 1st day of January, 1998",
+    "_cuad_hint": [
+      "1st day of January, 1998"
+    ]
+  },
+  "expiration_date": {
+    "present": true,
+    "value": null,
+    "quote": "This Agreement shall terminate immediately and automatically upon the termination of Company's Participation Agreement(s) with the Funds, and in such event no notice need be given hereunder.",
+    "_cuad_hint": [
+      "This Agreement shall terminate immediately and automatically upon the termination of Company's Participation Agreement(s) with the Funds, and in such event no notice need be given hereunder."
+    ],
+    "note": "Event-based end, no fixed date."
+  },
+  "renewal_term": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "governing_law": {
+    "present": true,
+    "value": "Massachusetts",
+    "quote": "in accordance with the laws of the Commonwealth of Massachusetts",
+    "_cuad_hint": [
+      "This Agreement shall be construed and the provisions hereof interpreted under and in accordance with the laws of the Commonwealth of Massachusetts."
+    ]
+  },
+  "termination_for_convenience": {
+    "present": true,
+    "value": true,
+    "quote": "This Agreement may be terminated by Company at any time upon written notice to FIIOC. FIIOC may terminate this Agreement at any time upon ninety (90) days' written notice to Company.",
+    "_cuad_hint": [
+      "FIIOC may terminate this Agreement at any time upon ninety (90) days' written notice to Company.",
+      "This Agreement may be terminated by Company at any time upon written notice to FIIOC."
+    ]
+  },
+  "renewal_notice_period": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  },
+  "liability_cap": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": [],
+    "note": "Quarterly compensation cap is a fee cap, not a liability cap."
+  },
+  "non_compete": {
+    "present": false,
+    "value": null,
+    "quote": null,
+    "_cuad_hint": []
+  }
 }
