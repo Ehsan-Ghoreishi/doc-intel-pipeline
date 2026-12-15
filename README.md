@@ -28,7 +28,7 @@ Built to measure, not to demo: hand-labeled gold, a held-out test split, per-fie
 - B reads clean synthetic pages; scans, stamps, tables and skew were not tested. B here is an upper bound.
 - Gold labels were drafted interactively with Claude Code from written guidelines (docs/02), the same model family as the extractor, so errors may be correlated. Known gold defects are listed in docs/07 and docs/10.
 - One run per contract; sampling variance not measured. The test split has been used once; further prompt changes need new unseen data.
-- Implementation written with Claude Code; project design, data split, evaluation protocol and decisions are the author's.
+- Implementation and gold drafts were produced with Claude Code; the author chose the project scope, ran every experiment and reviewed the results. (Author: edit this line to state exactly what you did yourself.)
 
 ## Setup and run
 ```bash
@@ -48,4 +48,4 @@ Cost: about 6 USD in API calls for the whole project (dev runs, long-context and
 
 ## Repository map
 `src/docintel/` schema, grounding, pipeline A/B, context selection, renderer, evaluator. `prompts/` a_v1 to a_v4 (a_v3 is final).
-`gold/` 40 hand-checked labels. `evals/` synthetic duration cases, test subset. `docs/` one note per day.
+`gold/` 40 labeled contracts. `evals/` synthetic duration cases, test subset. `docs/` one note per day.
