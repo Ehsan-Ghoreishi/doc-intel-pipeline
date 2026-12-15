@@ -10,22 +10,28 @@ import re
 
 MARKER = "[... {n} characters omitted ...]"
 
-# (priority, pattern): lower priority number is kept first when the budget is tight.
-KEYWORDS: list[tuple[int, str]] = [
-    (1, r"\bterm\b|\binitial term\b|\brenewal term\b|\bexpir\w*|\brenew\w*|\bevergreen\b"),
-    (1, r"\bterminat\w*"),
-    (1, r"governing law|governed by|construed (?:and enforced )?in accordance|laws of the state"),
-    (2, r"limitation of liability|limit(?:s|ed)? (?:of )?liability|aggregate liability|shall not exceed|liability cap"),
-    (2, r"\bcompet\w*|\bexclusiv\w*"),
-    (3, r"effective date|dated as of|made (?:and entered into )?as of|\bnotice\b"),
-]
+# One group per topic. Each group gets its own share of the budget, so a frequent word ("term")
+# cannot use the whole budget before rarer clauses (governing law) are reached.
+GROUPS: dict[str, str] = {
+    "term": r"term and termination|initial term|renewal term|\brenew\w*|\bexpir\w*|\bevergreen\b|"
+            r"(?:continue|remain)s? in (?:full )?(?:force|effect)|\bterm of (?:this|the) agreement|"
+            r"commenc\w+ (?:on|as of)",
+    "termination": r"without cause|for convenience|for any reason|at any time (?:upon|by|on)|"
+                   r"upon .{0,40}(?:days|months)'? (?:prior )?written notice|\bterminat\w+ (?:this|the) agreement",
+    "law": r"governing law|governed by|construed (?:and enforced )?in accordance|laws of (?:the )?(?:state|province|"
+           r"commonwealth|england|netherlands|republic|people)",
+    "liability": r"limitation of liability|limit(?:s|ed)? (?:of )?liability|aggregate liability|shall not exceed|"
+                 r"in no event|consequential|indirect damages|liable",
+    "compete": r"\bcompet\w*|\bexclusiv\w*|shall not,? (?:directly or indirectly,? )?(?:engage|develop|market)",
+    "dates": r"effective date|dated as of|made (?:and entered into )?(?:effective )?as of|entered into (?:as of|on)",
+}
 
 
-def _windows(text: str, window: int) -> list[tuple[int, int, int]]:
-    out = []
-    for prio, pat in KEYWORDS:
-        for m in re.finditer(pat, text, flags=re.I):
-            out.append((prio, max(0, m.start() - window), min(len(text), m.end() + window)))
+def _group_windows(text: str, window: int) -> dict[str, list[tuple[int, int]]]:
+    out: dict[str, list[tuple[int, int]]] = {}
+    for g, pat in GROUPS.items():
+        out[g] = [(max(0, m.start() - window), min(len(text), m.end() + window))
+                  for m in re.finditer(pat, text, flags=re.I)]
     return out
 
 
@@ -40,30 +46,38 @@ def _merge(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
 
 
 def select_context(text: str, max_chars: int = 60_000, head: int = 8_000, tail: int = 6_000,
-                   window: int = 1_200) -> tuple[str, dict]:
+                   window: int = 1_500) -> tuple[str, dict]:
     """Return (text_for_model, info). info = {"selected": bool, "orig_chars": n, "kept_chars": m}."""
     n = len(text)
     if n <= max_chars:
         return text, {"selected": False, "orig_chars": n, "kept_chars": n}
-    kept = [(0, min(head, n)), (max(0, n - tail), n)]
-    budget = max_chars - sum(e - s for s, e in kept)
-    for prio, s, e in sorted(_windows(text, window)):
-        if budget <= 0:
+    kept = _merge([(0, min(head, n)), (max(0, n - tail), n)])
+    groups = _group_windows(text, window)
+    pending = {g: list(w) for g, w in groups.items() if w}
+    # Round robin: one window per group per turn, so no group can starve the others.
+    while pending:
+        progressed = False
+        for g in list(pending):
+            while pending[g]:
+                s_, e_ = pending[g].pop(0)
+                trial = _merge(kept + [(s_, e_)])
+                if sum(b - a for a, b in trial) > max_chars:
+                    continue
+                if trial == kept:      # window already covered; try the next one of this group
+                    continue
+                kept = trial
+                progressed = True
+                break
+            if not pending[g]:
+                del pending[g]
+        if not progressed and not pending:
             break
-        trial = _merge(kept + [(s, e)])
-        used = sum(b - a for a, b in trial)
-        if used > max_chars:
-            continue
-        kept = trial
-        budget = max_chars - used
-    kept = _merge(kept)
     parts, pos = [], 0
-    for s, e in kept:
-        if s > pos:
-            parts.append(MARKER.format(n=s - pos))
-        parts.append(text[s:e])
-        pos = e
+    for s_, e_ in kept:
+        if s_ > pos:
+            parts.append(MARKER.format(n=s_ - pos))
+        parts.append(text[s_:e_])
+        pos = e_
     if pos < n:
         parts.append(MARKER.format(n=n - pos))
-    out = "\n\n".join(parts)
-    return out, {"selected": True, "orig_chars": n, "kept_chars": sum(e - s for s, e in kept)}
+    return "\n\n".join(parts), {"selected": True, "orig_chars": n, "kept_chars": sum(b - a for a, b in kept)}

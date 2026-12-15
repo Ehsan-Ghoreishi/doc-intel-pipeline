@@ -12,19 +12,37 @@ Two changes, both measured against a_v3 on the same contracts.
 
 Risk: a clause sits outside every keyword window -> model says present=false. Measured below, not assumed.
 
-## Experiment
+## Experiment 1: first selector (60k, keyword priority order) vs a_v3, same 10 dev contracts
 
-The 10 dev contracts longer than 60k chars are 72% of dev cost. Baseline = the existing `a_v3_dev` run (no new cost).
+Input tokens 392,017 -> 232,685 (-41%), but present=true flipped to false in 17 places:
+agreement_date 2, effective_date 3, expiration_date 3, renewal_term 1, governing_law 3,
+termination_for_convenience 2, liability_cap 2, non_compete 1, parties 1 (second party lost).
+Conclusion: the selector was not usable as built.
 
-Step 1, glossary + context selection together (about 0.55 USD):
+Offline diagnosis (free, `scripts/check_context_coverage.py`): 22 of 123 CUAD spans in the shortened
+contracts were no longer in the text the model saw. Cause: the keywords "term" and "terminat" match hundreds
+of times per contract and, taken in file order, used the whole budget before governing law (usually late in the
+file) was reached. Dates lost in Kalo/Hospitality are the same cause.
 
-    uv run python scripts/run_pipeline_a.py --split dev --only-longer 60000 --prompt a_v4 --context-chars 60000 --run a_v4_ctx_long
-    uv run python scripts/compare_runs.py a_v3_dev a_v4_ctx_long
+Fix: one keyword group per topic with specific phrases (no bare "term"), and round-robin over groups so no group
+starves the others. Coverage afterwards (CUAD spans of dev lost / chars saved on dev):
 
-Step 2, only if step 1 shows differences, to separate the two effects (about 1.0 USD):
+| max_chars | spans lost | chars saved |
+|---|---|---|
+| 60000 | 11 | 35% |
+| 70000 | 7 | 28% |
+| 80000 | 4 (3 liability_cap under CUAD rules, 1 expiration_date) | 22% |
+| 100000 | 1 | 16% |
 
-    uv run python scripts/run_pipeline_a.py --split dev --only-longer 60000 --prompt a_v4 --run a_v4_long
-    uv run python scripts/compare_runs.py a_v3_dev a_v4_long
-    uv run python scripts/compare_runs.py a_v4_long a_v4_ctx_long
+Decision: use 80000. Saving is modest (22%); the safe gain is on contracts above 100k chars.
+Coverage of CUAD spans only says the clause is in the text; whether the model still extracts it is measured below.
+
+## Experiment 2 (to run): a_v4 + new selector at 80000
+
+At 80000 the six dev contracts between 60k and 80k are NOT shortened, so any change there vs a_v3 is caused by the
+glossary alone. The four contracts above 100k measure the selector. About 0.7 USD.
+
+    uv run python scripts/run_pipeline_a.py --split dev --only-longer 60000 --prompt a_v4 --context-chars 80000 --run a_v4_ctx80_long
+    uv run python scripts/compare_runs.py a_v3_dev a_v4_ctx80_long
 
 (Results: to be filled in.)
