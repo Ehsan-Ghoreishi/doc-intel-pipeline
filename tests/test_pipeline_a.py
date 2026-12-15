@@ -355,3 +355,50 @@ def test_load_document_html(tmp_path):
                  "<script>var a=1;</script><table><tr><td>Срок</td><td>30 дней</td></tr></table></body></html>", encoding="utf-8")
     text, pages, warn = load_document(str(f), "text")
     assert "Договор" in text and "180 000 рублей" in text and "Срок | 30 дней" in text and "var a" not in text and "x{}" not in text
+
+
+def test_pdf_overlays_detected_and_warned(tmp_path):
+    import pytest
+    pymupdf = pytest.importorskip("pymupdf")
+    from docintel.file_input import load_document, pdf_overlays
+    doc = pymupdf.open()
+    pg = doc.new_page()
+    pg.insert_text((72, 72), "Printed form text about rent and deposit. " * 3, fontsize=10)
+    f1 = tmp_path / "plain.pdf"
+    doc.save(f1)
+    assert pdf_overlays(str(f1)) == 0
+    pg.add_freetext_annot(pymupdf.Rect(72, 150, 300, 180), "Hans Mueller 850,00 EUR", fontsize=11)
+    f2 = tmp_path / "filled.pdf"
+    doc.save(f2)
+    assert pdf_overlays(str(f2)) == 1
+    text, _, warn = load_document(str(f2), "text")
+    assert any("annotation" in w for w in warn)
+    _, pages, warn = load_document(str(f2), "image")
+    assert len(pages) == 1 and not any("annotation" in w for w in warn)
+
+
+def test_report_partial_grounding_note():
+    from docintel.universal import Outcome, DocResult, report
+    r = DocResult(doc_type="t", language="de", summary="s", fields=[], answers=[], warnings=[])
+    o = Outcome(result=r, grounded=True)
+    assert "NOT verified" in report(o, partial=True) and "NOT verified" not in report(o)
+    assert "دست‌نوشته" in report(o, "fa", partial=True)
+
+
+def test_pdf_large_image_counts_as_overlay(tmp_path):
+    import pytest
+    pymupdf = pytest.importorskip("pymupdf")
+    from docintel.file_input import pdf_overlays
+    pix = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 200, 200), False)
+    pix.clear_with(200)
+    doc = pymupdf.open()
+    pg = doc.new_page()
+    pg.insert_text((72, 72), "text", fontsize=10)
+    pg.insert_image(pymupdf.Rect(20, 20, 40, 40), pixmap=pix)          # logo-sized
+    f = tmp_path / "logo.pdf"
+    doc.save(f)
+    assert pdf_overlays(str(f)) == 0
+    pg.insert_image(pymupdf.Rect(0, 100, 500, 700), pixmap=pix)        # page-sized picture
+    f2 = tmp_path / "scan.pdf"
+    doc.save(f2)
+    assert pdf_overlays(str(f2)) == 1

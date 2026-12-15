@@ -6,6 +6,22 @@ from pathlib import Path
 from .render import MAX_PAGES, render_pages
 
 
+def pdf_overlays(path: str) -> int:
+    """Number of annotations (typed text, ink, stamps), filled form fields and large embedded pictures in a PDF.
+    These are not part of the text layer, so text mode cannot see them."""
+    import pymupdf
+
+    n = 0
+    with pymupdf.open(path) as doc:
+        for page in doc:
+            n += sum(1 for a in page.annots() if a.type[1] not in ("Popup", "Link"))
+            n += sum(1 for w in (page.widgets() or []) if str(w.field_value or "").strip())
+            area = page.rect.width * page.rect.height
+            # a large embedded picture (scan, flattened handwriting) is invisible to the text layer; logos are small
+            n += sum(1 for im in page.get_image_info() if pymupdf.Rect(im["bbox"]).get_area() > 0.15 * area)
+    return n
+
+
 def load_document(path: str, mode: str = "text") -> tuple[str, list[bytes] | None, list[str]]:
     """Return (text, pages, warnings). text is the grounding reference (may be empty for scans)."""
     p = Path(path)
@@ -18,6 +34,10 @@ def load_document(path: str, mode: str = "text") -> tuple[str, list[bytes] | Non
         pages = None
         if mode == "image":
             pages = [page.get_pixmap(dpi=140).tobytes("png") for page in doc]
+        overlays = pdf_overlays(path)
+        if overlays and mode != "image":
+            warnings.append(f"PDF has {overlays} annotation/form-field/large-image objects (typed or handwritten entries, scans) that may not be in the "
+                            "text layer. Text mode cannot see them; use --mode image.")
         if len(text.strip()) < 50 * max(1, len(doc)):
             warnings.append("PDF has little or no text layer (scan?). Text mode will fail; use --mode image. "
                             "Grounding is skipped when there is no text.")

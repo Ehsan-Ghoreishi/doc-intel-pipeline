@@ -187,17 +187,21 @@ def ask(text: str, pages: list[bytes] | None, client, fields: list[str] | None =
 
 LABELS = {
     "en": ("Language", "Summary", "Fields", "Field", "Value", "Answers", "Not found in the document.", "Check these",
-           "Quotes were NOT checked against the document (no text layer). Verify important values by eye."),
+           "Quotes were NOT checked against the document (no text layer). Verify important values by eye.",
+           "Image mode: quotes were matched only against the printed text layer. Handwritten or typed-in values are NOT verified; check them by eye."),
     "fa": ("زبان سند", "خلاصه", "فیلدها", "فیلد", "مقدار", "پاسخ‌ها", "در سند یافت نشد.", "اینها را بررسی کنید",
-           "نقل‌قول‌ها با متن سند تطبیق داده نشدند (سند لایه متنی ندارد). مقدارهای مهم را خودتان با سند مقایسه کنید."),
+           "نقل‌قول‌ها با متن سند تطبیق داده نشدند (سند لایه متنی ندارد). مقدارهای مهم را خودتان با سند مقایسه کنید.",
+           "حالت تصویر: نقل‌قول‌ها فقط با متن چاپی سند تطبیق داده شدند. مقدارهای دست‌نوشته یا تایپ‌شده روی فرم بررسی نشده‌اند؛ خودتان با سند مقایسه کنید."),
     "de": ("Sprache", "Zusammenfassung", "Felder", "Feld", "Wert", "Antworten", "Im Dokument nicht gefunden.", "Bitte prüfen",
-           "Die Zitate wurden NICHT mit dem Dokument abgeglichen (keine Textebene). Wichtige Werte selbst prüfen."),
+           "Die Zitate wurden NICHT mit dem Dokument abgeglichen (keine Textebene). Wichtige Werte selbst prüfen.",
+           "Bildmodus: Zitate wurden nur mit dem gedruckten Text abgeglichen. Handschriftliche oder eingetippte Werte sind NICHT geprüft; selbst kontrollieren."),
     "ru": ("Язык", "Краткое содержание", "Поля", "Поле", "Значение", "Ответы", "В документе не найдено.", "Проверьте",
-           "Цитаты НЕ сверены с документом (нет текстового слоя). Важные значения проверьте вручную."),
+           "Цитаты НЕ сверены с документом (нет текстового слоя). Важные значения проверьте вручную.",
+           "Режим изображений: цитаты сверены только с печатным текстом. Рукописные или вписанные значения НЕ проверены; проверьте вручную."),
 }
 
 
-def report(o: Outcome, lang: str | None = None, quotes: bool = False) -> str:
+def report(o: Outcome, lang: str | None = None, quotes: bool = False, partial: bool = False) -> str:
     """Readable markdown for the user, headings in fa/de/ru/en (default en)."""
     L = LABELS.get((lang or "en").lower()[:2], LABELS["en"])
     r = o.result
@@ -215,6 +219,8 @@ def report(o: Outcome, lang: str | None = None, quotes: bool = False) -> str:
     warns = list(r.warnings)
     if not o.grounded:
         warns.append(L[8])
+    elif partial:
+        warns.append(L[9])
     if warns:
         lines += [f"## {L[7]}"] + [f"- {w}" for w in warns]
     return "\n".join(lines)

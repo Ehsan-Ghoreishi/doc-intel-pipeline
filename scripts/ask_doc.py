@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-from docintel.file_input import load_document
+from docintel.file_input import load_document, pdf_overlays
 from docintel.pipeline_a import DEFAULT_MODEL
 from docintel.universal import ask, report
 
@@ -39,7 +39,10 @@ if mode == "auto":
         text0, _, _ = load_document(args.path, "text")
         arabic_script = len(re.findall(r"[؀-ۿﭐ-﷿ﹰ-﻿]", text0)) > 20
         # scans have no text layer; Arabic-script text layers are often reversed or in presentation forms
-        mode = "image" if len(text0.strip()) < 200 or arabic_script else "text"
+        has_overlays = pdf_overlays(args.path) > 0      # typed/handwritten entries live outside the text layer
+        mode = "image" if len(text0.strip()) < 200 or arabic_script or has_overlays else "text"
+        if has_overlays:
+            print("NOTE: PDF has annotations/form entries outside its text layer; reading it as images.", file=sys.stderr)
     else:
         mode = "text"
 text, pages, warnings = load_document(args.path, "image" if mode == "image" else "text")
@@ -56,10 +59,11 @@ o = ask(text, pages, anthropic.Anthropic(), fields=[f.strip() for f in args.fiel
         questions=args.ask, lang=args.lang, model=args.model)
 if o.error:
     sys.exit(f"ERROR: {o.error[:500]}")
-rep = report(o, args.lang, args.show_quotes)
+partial = mode == "image" and bool(text.strip())      # quotes can match the printed text layer only
+rep = report(o, args.lang, args.show_quotes, partial=partial)
 print(rep)
 print(f"\ntokens in/out: {o.usage['input_tokens']}/{o.usage['output_tokens']}  attempts: {o.attempts}  "
-      f"quotes checked: {o.grounded}  removed: {list(o.dropped) or 'none'}", file=sys.stderr)
+      f"quotes checked: {'printed text only' if partial and o.grounded else o.grounded}  removed: {list(o.dropped) or 'none'}", file=sys.stderr)
 if args.out:
     Path(args.out).write_text(json.dumps(o.result.model_dump(), indent=2, ensure_ascii=False))
     Path(args.out).with_suffix(".md").write_text(rep)
