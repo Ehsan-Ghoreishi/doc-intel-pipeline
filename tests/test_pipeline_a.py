@@ -346,3 +346,12 @@ def test_universal_report_quotes_column():
     o = Outcome(result=DocResult.model_validate(_uni_payload()), grounded=True)
     assert "ضمانت" not in report(o, "fa").split("## پاسخ")[0]
     assert "مبلغ قابل پرداخت: ۱۸۹" in report(o, "fa", quotes=True)
+
+
+def test_load_document_html(tmp_path):
+    from docintel.file_input import load_document
+    f = tmp_path / "a.html"
+    f.write_text("<html><head><title>t</title><style>x{}</style></head><body><h1>Договор</h1><p>Цена: 180 000 рублей</p>"
+                 "<script>var a=1;</script><table><tr><td>Срок</td><td>30 дней</td></tr></table></body></html>", encoding="utf-8")
+    text, pages, warn = load_document(str(f), "text")
+    assert "Договор" in text and "180 000 рублей" in text and "Срок | 30 дней" in text and "var a" not in text and "x{}" not in text

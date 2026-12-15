@@ -3,7 +3,7 @@
   uv run python scripts/ask_doc.py inbox/doc.pdf
   uv run python scripts/ask_doc.py inbox/doc.pdf --fields "seller, buyer, total amount, due date" --lang fa
   uv run python scripts/ask_doc.py inbox/scan.jpg --ask "When must I pay?" --ask "Who signs?" --lang de
-Files: .pdf .docx .txt .png .jpg .jpeg .webp .gif. --mode auto picks image mode for scans, photos and Arabic-script PDFs.
+Files: .pdf .docx .html .txt .png .jpg .jpeg .webp .gif. --mode auto picks image mode for scans, photos and Arabic-script PDFs.
 PRIVACY: the document is sent to the Anthropic API. Needs ANTHROPIC_API_KEY in the shell.
 """
 import argparse
