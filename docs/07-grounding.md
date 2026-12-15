@@ -21,8 +21,8 @@ Free check of an existing run: `uv run python scripts/check_grounding.py a_v3_de
 ## First result on a_v3_dev (30 contracts, 168 present fields)
 First checker version: 6 ungrounded quotes in 3 contracts. All 6 were false alarms: the source text has extraction artifacts
 inside sentences ("-17-" page marker, "-----------" blanked form fields) and the model correctly left them out of its quote.
-The checker now removes such artifacts from both sides before comparing. Expected on a_v3_dev: 0 ungrounded, i.e. no
-fabricated quotes in 168 fields (to be confirmed by re-running `check_grounding.py a_v3_dev`).
+The checker now removes such artifacts from both sides before comparing. Result on a_v3_dev: 0 ungrounded, i.e. no
+fabricated quotes in 168 fields (confirmed: `check_grounding.py a_v3_dev` -> 30 contracts, 168 present fields, 0 ungrounded).
 Consequence: a_v3 does not need retry for hallucinated quotes; retry stays as a safety net (costs nothing when nothing fails).
 
 ## Checker validated on our own gold (40 files)
