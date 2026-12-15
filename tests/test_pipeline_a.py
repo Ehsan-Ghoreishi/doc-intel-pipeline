@@ -339,3 +339,10 @@ def test_universal_report_is_localized():
     r = DocResult.model_validate(_uni_payload())
     o = Outcome(result=r, grounded=False)
     assert "خلاصه" in report(o, "fa") and "Zusammenfassung" in report(o, "de") and "## Summary" in report(o, None)
+
+
+def test_universal_report_quotes_column():
+    from docintel.universal import DocResult, Outcome, report
+    o = Outcome(result=DocResult.model_validate(_uni_payload()), grounded=True)
+    assert "ضمانت" not in report(o, "fa").split("## پاسخ")[0]
+    assert "مبلغ قابل پرداخت: ۱۸۹" in report(o, "fa", quotes=True)

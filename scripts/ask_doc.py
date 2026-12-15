@@ -23,6 +23,7 @@ ap.add_argument("--ask", action="append", default=[], help="a question (repeatab
 ap.add_argument("--lang", default=None, help="output language, e.g. fa, de, ru, en (default: language of your questions or the document)")
 ap.add_argument("--mode", choices=["auto", "text", "image"], default="auto")
 ap.add_argument("--model", default=DEFAULT_MODEL)
+ap.add_argument("--show-quotes", action="store_true", help="add the exact source quote next to every value, to verify by eye")
 ap.add_argument("--out", default=None, help="write JSON to this file; the report goes to <name>.md")
 args = ap.parse_args()
 
@@ -52,7 +53,7 @@ o = ask(text, pages, anthropic.Anthropic(), fields=[f.strip() for f in args.fiel
         questions=args.ask, lang=args.lang, model=args.model)
 if o.error:
     sys.exit(f"ERROR: {o.error[:500]}")
-rep = report(o, args.lang)
+rep = report(o, args.lang, args.show_quotes)
 print(rep)
 print(f"\ntokens in/out: {o.usage['input_tokens']}/{o.usage['output_tokens']}  attempts: {o.attempts}  "
       f"quotes checked: {o.grounded}  removed: {list(o.dropped) or 'none'}", file=sys.stderr)

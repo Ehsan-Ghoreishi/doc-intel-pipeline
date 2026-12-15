@@ -197,14 +197,15 @@ LABELS = {
 }
 
 
-def report(o: Outcome, lang: str | None = None) -> str:
+def report(o: Outcome, lang: str | None = None, quotes: bool = False) -> str:
     """Readable markdown for the user, headings in fa/de/ru/en (default en)."""
     L = LABELS.get((lang or "en").lower()[:2], LABELS["en"])
     r = o.result
     lines = [f"# {r.doc_type}", f"{L[0]}: {r.language}", "", f"## {L[1]}", r.summary, ""]
     if r.fields:
-        lines += [f"## {L[2]}", "", f"| {L[3]} | {L[4]} |", "|---|---|"]
-        lines += [f"| {i.name} | {i.value.replace('|', '/')} |" for i in r.fields]
+        qh = {"fa": "نقل‌قول از سند", "de": "Zitat", "ru": "Цитата"}.get((lang or "en").lower()[:2], "Quote")
+        lines += [f"## {L[2]}", "", f"| {L[3]} | {L[4]} |" + (f" {qh} |" if quotes else ""), "|---|---|" + ("---|" if quotes else "")]
+        lines += [f"| {i.name} | {i.value.replace('|', '/')} |" + (f" {i.quote.replace('|', '/')} |" if quotes else "") for i in r.fields]
         lines.append("")
     if r.answers:
         lines.append(f"## {L[5]}")
