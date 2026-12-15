@@ -207,3 +207,38 @@ def test_render_layout_and_png():
     assert len(pages) > 1 and all(len(p) <= LINES for p in pages)
     png = render_pages("Hello contract\n\nSecond paragraph \u2019 \u00e9")[0]
     assert png[:8] == b"\x89PNG\r\n\x1a\n"
+
+
+# ---- Day 9: evaluation ----
+def test_eval_gold_against_itself_is_perfect(tmp_path):
+    import glob
+    import os
+    import shutil
+    from docintel.evaluate import KEYS, prf, score
+    ids = sorted(os.path.basename(f)[:-5] for f in glob.glob("gold/*.json"))[:6]
+    run = tmp_path / "selfrun"
+    run.mkdir()
+    for cid in ids:
+        g = json.load(open(f"gold/{cid}.json"))
+        parsed = {k: ({"present": v["present"], "value": v["value"], "quote": v["quote"], "note": None}
+                      if isinstance(v, dict) else v) for k, v in g.items()}
+        (run / f"{cid}.json").write_text(json.dumps({"contract_id": cid, "parsed": parsed, "error": None}))
+    res = score(ids, "selfrun", runs_dir=str(tmp_path))
+    assert res["errors"] == [] and res["failed"] == []
+    for k in KEYS:
+        c = res["fields"][k]
+        assert c["fp"] == c["fn"] == c["vfp"] == c["vfn"] == 0 and c["tp"] == c["vtp"] == c["n_gold"]
+    assert prf(3, 1, 1) == (0.75, 0.75, 0.75) and prf(0, 0, 0) == (None, None, None)
+
+
+def test_value_matching_rules():
+    from docintel.evaluate import values_match, wilson
+    assert values_match("parties", ["Sanofi Aventis U.S. LLC", "ACME, Inc."], ["ACME Inc", "Sanofi Aventis U.S."])
+    assert not values_match("parties", ["ACME, Inc."], ["ACME Inc", "Beta LLC"])
+    assert values_match("parties", ["Glu Mobile, Inc. f/k/a Sorrent, Inc."], ["Glu Mobile Inc"])
+    assert values_match("parties", ["Sanofi"], ["Aventis"], {"aventis": "sanofi"})
+    assert values_match("governing_law", "New York", "State of New York")
+    assert not values_match("governing_law", "New York", "New Jersey")
+    assert values_match("expiration_date", "2025-01-02", "2025-01-02") and not values_match("expiration_date", None, "2025-01-02")
+    lo, hi = wilson(1, 2)
+    assert 0 < lo < 0.5 < hi < 1
