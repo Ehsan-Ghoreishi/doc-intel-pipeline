@@ -65,3 +65,17 @@ Status: a_v3 stays the default prompt. a_v4 and the selector are not adopted unt
 Agreement with CUAD presence on the same 10 contracts (rough; CUAD rules differ from ours): a_v3 94/100, a_v4 + selector 85/100.
 Largest drops: termination_for_convenience 10 -> 7, effective_date, expiration_date and governing_law 10 -> 8.
 Decision: a_v4 and the selector are rejected for now; a_v3 stays the default.
+
+Split by size (agreement with CUAD presence, a_v3 -> a_v4+selector):
+- 6 contracts <= 80000 chars (unshortened, glossary effect only): 59/60 -> 54/60 (-5).
+- 4 contracts > 80000 chars (shortened, glossary + selector): 35/40 -> 31/40 (-4).
+
+Reading: the glossary alone costs about as much as the selector (5 of the 9 lost agreements are on text that was never cut).
+Sample is 10 contracts and the reference (CUAD) uses different rules, so this is a direction, not a measurement.
+
+## Day 6 conclusion
+
+- Neither technique is adopted. a_v3 remains the prompt for pipeline A. Pipeline B (Day 8) uses the a_v3 rules too.
+- Kept in the repo as documented negative results: `prompts/a_v4.txt`, `src/docintel/context.py`, `scripts/check_context_coverage.py`.
+- Open question for Day 10: why the glossary reduces recall (candidate: negative examples such as "exclusivity is not non-compete" make the model stricter than the gold rules).
+- Cost of Day 6: about 1.2 USD.
