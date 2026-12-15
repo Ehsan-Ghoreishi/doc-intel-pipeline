@@ -18,7 +18,15 @@ Anti-hallucination, part 2 (part 1 is the Pydantic schema, Day 3). Code: `src/do
 Run: `uv run python scripts/run_pipeline_a.py --split dev --prompt a_v3 --ground --retries 1 --run a_v3_grounded`.
 Free check of an existing run: `uv run python scripts/check_grounding.py a_v3_dev`.
 
+## First result on a_v3_dev (30 contracts, 168 present fields)
+First checker version: 6 ungrounded quotes in 3 contracts. All 6 were false alarms: the source text has extraction artifacts
+inside sentences ("-17-" page marker, "-----------" blanked form fields) and the model correctly left them out of its quote.
+The checker now removes such artifacts from both sides before comparing. Expected on a_v3_dev: 0 ungrounded, i.e. no
+fabricated quotes in 168 fields (to be confirmed by re-running `check_grounding.py a_v3_dev`).
+Consequence: a_v3 does not need retry for hallucinated quotes; retry stays as a safety net (costs nothing when nothing fails).
+
 ## Checker validated on our own gold (40 files)
+After the artifact fix, 4 gold fields remain flagged (first version: 9).
 9 fields in 6 gold files are flagged, all labeling defects of mine, not checker errors: quotes that join two passages without "...",
 drop a stray `---------` line in the source ("31 December, --------- 1996"), or cut an address from a party sentence.
 Values are right, so evaluation is unaffected; the quotes are not verbatim. Kept for Day 10 (gold quality note).

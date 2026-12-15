@@ -165,3 +165,17 @@ def test_ellipsis_fragments_in_order_and_party_punctuation():
     assert not quote_in_source("The cap is $60,000 ... any year.", src)
     d = with_party(q="Alpha Corp.", names=("ALPHA CORP", "Beta, Inc"))
     assert check_grounding(d, SRC) == {}
+
+
+def test_source_artifacts_inside_sentences_are_ignored():
+    src = ("Parent, in its sole discretion, without the approval or consent of -17- any other Person. "
+           "This Agreement shall be ------------------------------------- governed by the laws of North Carolina. "
+           "NETTAXI may terminate at any time for ----------- its convenience.")
+    d = good()
+    d["parties"] = {"present": False, "value": None, "quote": None}
+    d["governing_law"] = {"present": True, "value": "North Carolina", "quote": "This Agreement shall be governed by the laws of North Carolina."}
+    d["termination_for_convenience"] = {"present": True, "value": True, "quote": "NETTAXI may terminate at any time for its convenience."}
+    d["liability_cap"] = {"present": True, "value": True, "quote": "without the approval or consent of any other Person."}
+    assert check_grounding(d, src) == {}
+    d["liability_cap"]["quote"] = "without the approval or consent of any third Person."
+    assert list(check_grounding(d, src)) == ["liability_cap"]

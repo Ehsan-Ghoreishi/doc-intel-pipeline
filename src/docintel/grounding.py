@@ -3,7 +3,7 @@
 Schema validation (schema.py) only checks that a quote is present. Here we check that
   - every quote appears in the contract text, and
   - every party name appears in the contract text.
-Quotes: whitespace collapsed, curly quotes/dashes mapped to ASCII, case kept; "..." may stand for omitted text.
+Quotes: whitespace collapsed, extraction artifacts (dash/underscore runs, "-17-" page markers) removed from both sides, curly quotes/dashes mapped to ASCII, case kept; "..." may stand for omitted text.
 Party names: case and punctuation ignored. Nothing else is forgiven, so a paraphrase or a changed number fails.
 """
 from __future__ import annotations
@@ -14,8 +14,14 @@ _MAP = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"',
                       "–": "-", "—": "-", " ": " "})
 
 
+# Text-extraction artifacts that sit INSIDE sentences in the source: underline runs ("--------", "_____")
+# left by blanked-out form fields, and page markers ("-17-"). The model correctly leaves them out of quotes.
+_ARTIFACTS = re.compile(r"[-_=]{3,}|(?<!\w)-\s?\d{1,3}\s?-(?!\w)")
+
+
 def normalize(s: str) -> str:
-    return re.sub(r"\s+", " ", s.translate(_MAP)).strip()
+    s = _ARTIFACTS.sub(" ", s.translate(_MAP))
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def _alnum(s: str) -> str:
