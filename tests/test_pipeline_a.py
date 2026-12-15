@@ -261,3 +261,18 @@ def test_load_document_pdf_text_and_images(tmp_path):
     t = tmp_path / "y.txt"
     t.write_text("plain text contract")
     assert load_document(str(t))[0] == "plain text contract"
+
+
+def test_load_document_docx(tmp_path):
+    import pytest
+    docx = pytest.importorskip("docx")
+    from docintel.file_input import load_document
+    d = docx.Document()
+    d.add_paragraph("This Agreement is governed by the laws of Ohio.")
+    t = d.add_table(rows=1, cols=2)
+    t.cell(0, 0).text = "Term"
+    t.cell(0, 1).text = "two years"
+    f = tmp_path / "c.docx"
+    d.save(f)
+    text, pages, warn = load_document(str(f), "text")
+    assert "laws of Ohio" in text and "Term | two years" in text and pages is None

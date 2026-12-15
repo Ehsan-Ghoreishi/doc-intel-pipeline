@@ -24,6 +24,19 @@ def load_document(path: str, mode: str = "text") -> tuple[str, list[bytes] | Non
         if len(doc) > MAX_PAGES and mode == "image":
             warnings.append(f"{len(doc)} pages exceeds the {MAX_PAGES}-page limit per request.")
         return text, pages, warnings
+    if p.suffix.lower() == ".docx":
+        import docx
+
+        d = docx.Document(str(p))
+        parts = [para.text for para in d.paragraphs]
+        for table in d.tables:                      # tables are appended after the paragraphs (order is not kept)
+            for row in table.rows:
+                parts.append(" | ".join(c.text.strip() for c in row.cells))
+        if mode == "image":
+            warnings.append("Word files have no page layout here; convert to PDF for image mode. Using text only.")
+        return "\n\n".join(parts), None, warnings
+    if p.suffix.lower() == ".doc":
+        raise SystemExit("Old .doc format is not supported. Open it in Word and save as .docx or PDF.")
     text = p.read_text(errors="replace")
     pages = render_pages(text) if mode == "image" else None
     return text, pages, warnings

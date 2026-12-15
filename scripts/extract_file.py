@@ -1,4 +1,4 @@
-"""Run the pipeline on ONE file of yours (.txt or .pdf) and print the extracted JSON.
+"""Run the pipeline on ONE file of yours (.txt, .pdf or .docx) and print the extracted JSON.
 
   uv run python scripts/extract_file.py my_contract.pdf                 # text mode (PDF with a text layer, or .txt)
   uv run python scripts/extract_file.py my_scan.pdf --mode image        # page images (scans)
