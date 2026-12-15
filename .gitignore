@@ -9,3 +9,5 @@ data/spans/
 __pycache__/
 .pytest_cache/
 runs/
+inbox/
+messy*.pdf
