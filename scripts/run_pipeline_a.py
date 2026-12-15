@@ -17,6 +17,8 @@ ap.add_argument("--limit", type=int, default=None)
 ap.add_argument("--run", required=True)
 ap.add_argument("--prompt", default="a_v1")
 ap.add_argument("--model", default=DEFAULT_MODEL)
+ap.add_argument("--ground", action="store_true", help="check quotes and party names against the contract text")
+ap.add_argument("--retries", type=int, default=0, help="extra model calls after a validation or grounding failure")
 ap.add_argument("--context-chars", type=int, default=None,
                 help="shorten contracts longer than this many chars (keywords + head + tail)")
 ap.add_argument("--only-longer", type=int, default=None,
@@ -35,7 +37,8 @@ out = Path("runs") / args.run
 out.mkdir(parents=True, exist_ok=True)
 
 summary = {"model": args.model, "prompt": args.prompt, "split": args.split, "n": len(ids),
-           "ok": 0, "failed": {}, "input_tokens": 0, "output_tokens": 0}
+           "ok": 0, "failed": {}, "input_tokens": 0, "output_tokens": 0,
+           "retried": 0, "dropped_fields": 0}
 for i, cid in enumerate(ids, 1):
     path = out / f"{cid}.json"
     if path.exists():
@@ -43,11 +46,13 @@ for i, cid in enumerate(ids, 1):
     else:
         text = Path(f"data/contracts/{cid}.txt").read_text(errors="replace")
         res = extract(cid, text, client, model=args.model, prompt_name=args.prompt,
-                      context_chars=args.context_chars)
+                      context_chars=args.context_chars, ground=args.ground, retries=args.retries)
         r = res.__dict__
         path.write_text(json.dumps(r, indent=2, ensure_ascii=False))
     summary["input_tokens"] += r["usage"].get("input_tokens", 0)
     summary["output_tokens"] += r["usage"].get("output_tokens", 0)
+    summary["retried"] += r.get("attempts", 1) > 1
+    summary["dropped_fields"] += len(r.get("dropped") or {})
     if r["error"]:
         summary["failed"][cid] = r["error"][:200]
     else:

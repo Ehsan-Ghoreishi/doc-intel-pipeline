@@ -87,3 +87,81 @@ def test_extract_with_context_records_chars():
     big = "x " * 100_000
     r = extract("c1", big, fake_client(good()), context_chars=20_000)
     assert r.error is None and r.usage["selected"] is True and r.usage["kept_chars"] <= 20_000
+
+
+# ---- Day 7: grounding and retry ----
+from docintel.grounding import check_grounding, normalize  # noqa: E402
+
+SRC = "This Agreement is between Alpha Corp.  and Beta\nInc. governed by the laws of New York."
+
+
+def with_party(q="Alpha Corp. and Beta Inc.", names=("Alpha Corp.", "Beta Inc.")):
+    d = good()
+    d["parties"] = {"present": True, "value": list(names), "quote": q}
+    return d
+
+
+def seq_client(payloads):
+    calls = []
+
+    def create(**kw):
+        calls.append(kw["messages"])
+        p = payloads[min(len(calls) - 1, len(payloads) - 1)]
+        return NS(usage=NS(input_tokens=10, output_tokens=5), stop_reason="end_turn",
+                  content=[NS(type="text", text=json.dumps(p))])
+    return NS(messages=NS(create=create)), calls
+
+
+def test_normalize_whitespace_and_curly_quotes():
+    assert normalize("a \n  b\u2019s \u201cx\u201d") == "a b's \"x\""
+
+
+def test_grounding_passes_for_verbatim_quote_across_whitespace():
+    assert check_grounding(with_party(), SRC) == {}
+
+
+def test_grounding_flags_paraphrase_and_unknown_party():
+    bad = check_grounding(with_party(q="Alpha and Beta sign this", names=("Alpha Corp.", "Gamma LLC")), SRC)
+    assert list(bad) == ["parties"]
+    bad = check_grounding(with_party(names=("Alpha Corp.", "Gamma LLC")), SRC)
+    assert "Gamma LLC" in bad["parties"]
+
+
+def test_ground_off_by_default_keeps_old_behavior():
+    r = extract("c1", SRC, fake_client(with_party(q="invented quote")))
+    assert r.error is None and r.dropped == {} and r.attempts == 1
+
+
+def test_retry_fixes_ungrounded_quote():
+    client, calls = seq_client([with_party(q="invented quote"), with_party()])
+    r = extract("c1", SRC, client, ground=True, retries=1)
+    assert r.error is None and r.attempts == 2 and r.dropped == {}
+    assert r.parsed["parties"]["quote"] == "Alpha Corp. and Beta Inc."
+    assert r.usage["input_tokens"] == 20
+    assert "parties" in calls[1][-1]["content"] and calls[1][-2]["role"] == "assistant"
+
+
+def test_still_ungrounded_after_retries_is_dropped_not_kept():
+    client, _ = seq_client([with_party(q="invented quote")])
+    r = extract("c1", SRC, client, ground=True, retries=1)
+    assert r.attempts == 2 and "parties" in r.dropped
+    assert r.parsed["parties"]["present"] is False and r.parsed["parties"]["value"] is None
+    assert r.parsed["parties"]["note"].startswith("dropped:")
+
+
+def test_retry_after_validation_error():
+    bad = with_party()
+    bad["agreement_date"] = {"present": True, "value": "01/02/2020", "quote": "x"}
+    client, calls = seq_client([bad, with_party()])
+    r = extract("c1", SRC, client, ground=True, retries=1)
+    assert r.error is None and r.attempts == 2 and "failed schema validation" in calls[1][-1]["content"]
+
+
+def test_ellipsis_fragments_in_order_and_party_punctuation():
+    from docintel.grounding import quote_in_source
+    src = normalize("The cap is $50,000 for all claims arising in any year.  Other text follows.")
+    assert quote_in_source("The cap is $50,000 ... any year.", src)
+    assert not quote_in_source("any year. ... The cap is", src)       # order matters
+    assert not quote_in_source("The cap is $60,000 ... any year.", src)
+    d = with_party(q="Alpha Corp.", names=("ALPHA CORP", "Beta, Inc"))
+    assert check_grounding(d, SRC) == {}
