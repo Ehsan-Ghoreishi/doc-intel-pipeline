@@ -32,3 +32,23 @@ for k in keys:
 for r in (a, b):
     toks = sum(json.load(open(Path("runs", r, f"{c}.json")))["usage"].get("input_tokens", 0) for c in ids)
     print(f"{r}: input tokens on these contracts: {toks}")
+
+# Free, rough direction check: does each run agree with CUAD span presence on these contracts?
+# (CUAD rules differ from ours, so only the difference between the two runs matters.)
+print("\nagreement with CUAD presence on these contracts (higher = closer to CUAD):")
+print(f"{'field':30s} {a:>18s} {b:>18s}")
+tot = {a: 0, b: 0}
+for k in keys:
+    row = {}
+    for r in (a, b):
+        ok = 0
+        for cid in ids:
+            x = json.load(open(Path("runs", r, f"{cid}.json")))
+            if x["error"]:
+                continue
+            spans = json.load(open(f"data/spans/{cid}.json")).get(k, [])
+            ok += x["parsed"][k]["present"] == bool(spans)
+        row[r] = ok
+        tot[r] += ok
+    print(f"{k:30s} {row[a]:>18d} {row[b]:>18d}")
+print(f"{'total (of ' + str(n * len(keys)) + ')':30s} {tot[a]:>18d} {tot[b]:>18d}")

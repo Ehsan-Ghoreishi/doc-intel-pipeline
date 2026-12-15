@@ -45,4 +45,19 @@ glossary alone. The four contracts above 100k measure the selector. About 0.7 US
     uv run python scripts/run_pipeline_a.py --split dev --only-longer 60000 --prompt a_v4 --context-chars 80000 --run a_v4_ctx80_long
     uv run python scripts/compare_runs.py a_v3_dev a_v4_ctx80_long
 
-(Results: to be filled in.)
+### Result of experiment 2 (a_v4 + selector 80000 vs a_v3, 10 dev contracts)
+
+Input tokens 392,017 -> 293,956 (-25%).
+
+Six contracts are unshortened at 80000, so differences there are caused by the a_v4 glossary alone:
+- Senmiao: effective_date, liability_cap, non_compete true -> false; expiration_date value -> null.
+- Ingevity: termination_for_convenience true -> false. Nls: effective_date true -> false.
+- Kalo, Profound: only string normalization ("Ontario, Canada" vs "Ontario").
+
+So the glossary changes behavior on text it never touched, mostly toward present=false. The four long contracts also lose
+fields (Exact: expiration, renewal_term, termination_for_convenience; Aimmune and Immunomedics: governing_law;
+Hospitality: agreement_date, expiration_date) although the offline coverage check says the clause text was kept.
+Cause not yet isolated: the glossary, the closing paragraph about omitted text, or the markers.
+
+Status: a_v3 stays the default prompt. a_v4 and the selector are not adopted until a differences-vs-CUAD comparison
+(`compare_runs.py` now prints it, free) shows they do not lose fields.
