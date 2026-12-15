@@ -37,6 +37,6 @@ Easiest expected: governing_law, agreement_date. Seen: governing_law perfect (9 
 
 ## Limits of this evaluation
 - 10 contracts, size-stratified; renewal_term 2, renewal_notice_period 2, liability_cap 1 positives: no per-field conclusion for these.
-- Gold labels were produced interactively with Claude Code, following docs/02-gold-guidelines.md, and committed by the author. The extraction model is from the same family, so shared blind spots are possible and would make scores look better than a fully independent labeling. Gold also contains known defects: 4 fields with quotes that are not verbatim (docs/07-grounding.md), and the conflicts #1 and #2 above.
+- Gold labels were drafted with LLM assistance, following docs/02-gold-guidelines.md, and were not double-labeled by an independent person. The extraction model is from the same family, so shared blind spots are possible and would make scores look better than a fully independent labeling. Gold also contains known defects: 4 fields with quotes that are not verbatim (docs/07-grounding.md), and the conflicts #1 and #2 above.
 - One model, one prompt, one run per contract (no repeat runs, so sampling variance is unmeasured).
 - Everything in the test split was seen once: the numbers are final for a_v3; any later prompt change needs a new unseen set (the 440-contract pool has no gold).

@@ -9,7 +9,8 @@ Numbers below are from docs/09-results.md and docs/10-error-analysis.md. Do not 
 - Found that text and page-image input scored the same on 10 test contracts (presence F1 0.97 for both) while images cost 1.64x the input tokens; documented why the comparison is an upper bound (clean rendered pages, n=10).
 - Wrote a classified error analysis (7 errors: gold-vs-prompt rule conflicts, missing prompt rules, borderline reading) and listed the limits of the evaluation.
 
-My role (edit): "Designed the evaluation protocol and ran all experiments; implemented with Claude Code." State it as it is. A claim of working without AI help would be false.
+Tools do not have to be listed on a resume. What you may not do is claim you worked without AI, or claim you can explain parts you cannot.
+If asked in an interview, a true answer: "I used an AI coding assistant for implementation; I defined the scope and metrics, ran every experiment, and can walk through any part." Say it only after you can do the second half (see docs/12-own-it.md).
 
 ## Interview: questions you will get, with honest answers
 **Why compare text vs image input?** In production contracts are often scans. Text-LLM needs OCR whose errors propagate; a multimodal model skips OCR but costs more tokens. I measured both on identical prompt and schema. Result: no quality difference on clean pages, 1.64x cost. I did not test real scans, so I cannot say which wins there.
@@ -20,7 +21,7 @@ My role (edit): "Designed the evaluation protocol and ran all experiments; imple
 
 **Why is your test set only 10 contracts?** Cost and time. Three fields have 1 to 2 positives, so I do not report conclusions for them. All figures carry counts and intervals. Running all 40 costs about 7 USD with the same scripts.
 
-**What is wrong with your gold labels?** They were drafted interactively with Claude Code from written rules, so errors may correlate with the extractor; 4 fields have quotes that are not verbatim, and one rule (open-ended term) conflicts with the prompt (error #1). I report these instead of correcting gold after seeing test results.
+**What is wrong with your gold labels?** They were drafted with LLM assistance from written rules and not double-labeled independently, so errors may correlate with the extractor; 4 fields have quotes that are not verbatim, and one rule (open-ended term) conflicts with the prompt (error #1). I report these instead of correcting gold after seeing test results.
 
 **What would you do next?** Add rule 10 (addendum date) and rule 3 (advertising restriction) to the prompt, resolve the open-ended-term conflict, then evaluate on new unseen contracts from the 440 pool after labeling them; test B on real scans; repeat runs to measure variance.
 

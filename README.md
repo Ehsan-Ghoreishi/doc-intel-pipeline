@@ -26,9 +26,8 @@ Built to measure, not to demo: hand-labeled gold, a held-out test split, per-fie
 ## Limitations (read before quoting numbers)
 - 10 test contracts (of 40 gold-labeled). renewal_term, renewal_notice_period and liability_cap have 1 to 2 positives: not evaluable.
 - B reads clean synthetic pages; scans, stamps, tables and skew were not tested. B here is an upper bound.
-- Gold labels were drafted interactively with Claude Code from written guidelines (docs/02), the same model family as the extractor, so errors may be correlated. Known gold defects are listed in docs/07 and docs/10.
+- Gold labels were drafted with LLM assistance from written guidelines (docs/02) and not double-labeled by an independent person; the extractor is from the same model family, so errors may be correlated. Known gold defects are listed in docs/07 and docs/10.
 - One run per contract; sampling variance not measured. The test split has been used once; further prompt changes need new unseen data.
-- Implementation and gold drafts were produced with Claude Code; the author chose the project scope, ran every experiment and reviewed the results. (Author: edit this line to state exactly what you did yourself.)
 
 ## Setup and run
 ```bash
