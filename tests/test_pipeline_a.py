@@ -179,3 +179,31 @@ def test_source_artifacts_inside_sentences_are_ignored():
     assert check_grounding(d, src) == {}
     d["liability_cap"]["quote"] = "without the approval or consent of any third Person."
     assert list(check_grounding(d, src)) == ["liability_cap"]
+
+
+# ---- Day 8: pipeline B (page images) ----
+def test_pages_sent_as_image_blocks_and_grounding_uses_text():
+    seen = {}
+
+    def create(**kw):
+        seen["content"] = kw["messages"][0]["content"]
+        return NS(usage=NS(input_tokens=10, output_tokens=5), stop_reason="end_turn",
+                  content=[NS(type="text", text=json.dumps(with_party()))])
+    r = extract("c1", SRC, NS(messages=NS(create=create)), ground=True, pages=[b"\x89PNGfake1", b"\x89PNGfake2"])
+    kinds = [b["type"] for b in seen["content"]]
+    assert kinds.count("image") == 2 and kinds[-1] == "text" and "<contract>" not in json.dumps(seen["content"])
+    assert r.error is None and r.dropped == {}
+
+
+def test_too_many_pages_is_an_error():
+    assert extract("c1", SRC, fake_client(good()), pages=[b"x"] * 101).error == "pages:101"
+
+
+def test_render_layout_and_png():
+    import pytest
+    pytest.importorskip("pymupdf")
+    from docintel.render import layout, render_pages, LINES
+    pages = layout("word " * 5000)
+    assert len(pages) > 1 and all(len(p) <= LINES for p in pages)
+    png = render_pages("Hello contract\n\nSecond paragraph \u2019 \u00e9")[0]
+    assert png[:8] == b"\x89PNG\r\n\x1a\n"

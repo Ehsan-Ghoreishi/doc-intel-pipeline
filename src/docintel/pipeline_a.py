@@ -12,6 +12,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from .context import select_context
+from .render import MAX_PAGES
 from .grounding import check_grounding, drop_fields, feedback_message
 from .schema import ContractExtraction
 
@@ -33,6 +34,22 @@ def output_schema() -> dict:
 
 def build_messages(contract_text: str) -> list[dict]:
     return [{"role": "user", "content": f"<contract>\n{contract_text}\n</contract>"}]
+
+
+IMAGE_INSTRUCTION = ("The contract is given as page images, in order. Read all pages. Copy every quote exactly, "
+                     "character for character, from the pages.")
+
+
+def build_image_messages(pages: list[bytes]) -> list[dict]:
+    import base64
+
+    blocks: list[dict] = []
+    for i, png in enumerate(pages, 1):
+        blocks.append({"type": "text", "text": f"Page {i} of {len(pages)}"})
+        blocks.append({"type": "image", "source": {"type": "base64", "media_type": "image/png",
+                                                   "data": base64.b64encode(png).decode()}})
+    blocks.append({"type": "text", "text": IMAGE_INSTRUCTION})
+    return [{"role": "user", "content": blocks}]
 
 
 @dataclass
@@ -58,7 +75,8 @@ def _call(client, model, system, messages):
 
 def extract(contract_id: str, text: str, client, model: str = DEFAULT_MODEL,
             prompt_name: str = "a_v1", max_chars: int = 600_000,
-            context_chars: int | None = None, ground: bool = False, retries: int = 0) -> Result:
+            context_chars: int | None = None, ground: bool = False, retries: int = 0,
+            pages: list[bytes] | None = None) -> Result:
     """ground: check quotes/party names against the text. retries: extra model calls after a validation
     or grounding failure (the failure is sent back to the model). Fields still ungrounded after the last
     attempt are demoted to present=false and listed in Result.dropped."""
@@ -69,7 +87,12 @@ def extract(contract_id: str, text: str, client, model: str = DEFAULT_MODEL,
     source = text
     if context_chars:
         text, ctx = select_context(text, max_chars=context_chars)
-    messages = build_messages(text)
+    if pages is not None:     # pipeline B: the model sees page images; `text` is only the grounding reference
+        if not pages or len(pages) > MAX_PAGES:
+            return Result(contract_id, error=f"pages:{len(pages)}")
+        messages = build_image_messages(pages)
+    else:
+        messages = build_messages(text)
     usage = {"input_tokens": 0, "output_tokens": 0, **ctx}
     raw = None
     for attempt in range(1, retries + 2):

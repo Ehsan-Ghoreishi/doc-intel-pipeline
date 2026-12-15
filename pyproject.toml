@@ -3,7 +3,7 @@ name = "docintel"
 version = "0.1.0"
 description = "Contract extraction pipeline: OCR+text vs multimodal, with schema validation and per-field evals on CUAD"
 requires-python = ">=3.11"
-dependencies = ["pydantic>=2.7", "anthropic>=0.40"]
+dependencies = ["pydantic>=2.7", "anthropic>=0.40", "pymupdf>=1.24"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

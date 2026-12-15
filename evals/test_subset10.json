@@ -1,0 +1,15 @@
+{
+ "note": "10 test contracts for the A-vs-B comparison. Systematic sample over the size-sorted test split (positions 3,7,...,39), fixed before any B result existed, so short and long contracts are both represented.",
+ "ids": [
+  "ArtaraTherapeuticsInc_20200110_8-K_EX-10.5_11943350_EX-10.5_License Agreement",
+  "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+  "FIBROGENINC_10_01_2014-EX-10.11-COLLABORATION AGREEMENT",
+  "FuelcellEnergyInc_20191106_8-K_EX-10.1_11868007_EX-10.1_Development Agreement",
+  "GridironBionutrientsInc_20171206_8-K_EX-10.2_10972556_EX-10.2_Endorsement Agreement",
+  "HarpoonTherapeuticsInc_20200312_10-K_EX-10.18_12051356_EX-10.18_Development Agreement",
+  "ReedsInc_20191113_10-Q_EX-10.4_11888303_EX-10.4_Development Agreement",
+  "SPHERE3DCORP_06_24_2020-EX-10.12-CONSULTING AGREEMENT",
+  "TubeMediaCorp_20060310_8-K_EX-10.1_513921_EX-10.1_Affiliate Agreement",
+  "VNUE,INC_07_10_2015-EX-10.1-SPONSORSHIP AGREEMENT"
+ ]
+}
