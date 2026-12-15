@@ -56,6 +56,11 @@ uv run python scripts/extract_file.py my_scan.pdf --mode image     # scanned PDF
 ```
 The file is sent to the Anthropic API; do not use confidential documents. The schema and prompt are contract-specific (10 fields); another document type needs its own schema (`src/docintel/schema.py`), prompt (`prompts/`) and gold labels.
 
+## Make test files without hunting for documents
+```bash
+uv run python scripts/make_sample.py "data/contracts/<id>.txt" inbox/sample.docx   # or .pdf (with text layer)
+```
+
 ## Try it on messy input
 ```bash
 # 1. messy text: a raw EDGAR contract (page numbers, "-----" lines inside sentences)
