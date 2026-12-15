@@ -27,6 +27,9 @@ ap.add_argument("--show-quotes", action="store_true", help="add the exact source
 ap.add_argument("--out", default=None, help="write JSON to this file; the report goes to <name>.md")
 args = ap.parse_args()
 
+if not Path(args.path).is_file():
+    inbox = sorted(p.name for p in Path("inbox").glob("*")) if Path("inbox").is_dir() else []
+    sys.exit(f"File not found: {args.path}\nThe name in the command must be the real file name. Files in inbox/: {inbox or 'none (copy your file there first)'}")
 suffix = Path(args.path).suffix.lower()
 mode = args.mode
 if mode == "auto":
