@@ -52,7 +52,7 @@ o = ask(text, pages, anthropic.Anthropic(), fields=[f.strip() for f in args.fiel
         questions=args.ask, lang=args.lang, model=args.model)
 if o.error:
     sys.exit(f"ERROR: {o.error[:500]}")
-rep = report(o)
+rep = report(o, args.lang)
 print(rep)
 print(f"\ntokens in/out: {o.usage['input_tokens']}/{o.usage['output_tokens']}  attempts: {o.attempts}  "
       f"quotes checked: {o.grounded}  removed: {list(o.dropped) or 'none'}", file=sys.stderr)

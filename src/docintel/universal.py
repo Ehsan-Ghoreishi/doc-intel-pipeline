@@ -185,22 +185,35 @@ def ask(text: str, pages: list[bytes] | None, client, fields: list[str] | None =
     raise AssertionError("unreachable")
 
 
-def report(o: Outcome) -> str:
-    """Readable markdown for the user."""
+LABELS = {
+    "en": ("Language", "Summary", "Fields", "Field", "Value", "Answers", "Not found in the document.", "Check these",
+           "Quotes were NOT checked against the document (no text layer). Verify important values by eye."),
+    "fa": ("زبان سند", "خلاصه", "فیلدها", "فیلد", "مقدار", "پاسخ‌ها", "در سند یافت نشد.", "اینها را بررسی کنید",
+           "نقل‌قول‌ها با متن سند تطبیق داده نشدند (سند لایه متنی ندارد). مقدارهای مهم را خودتان با سند مقایسه کنید."),
+    "de": ("Sprache", "Zusammenfassung", "Felder", "Feld", "Wert", "Antworten", "Im Dokument nicht gefunden.", "Bitte prüfen",
+           "Die Zitate wurden NICHT mit dem Dokument abgeglichen (keine Textebene). Wichtige Werte selbst prüfen."),
+    "ru": ("Язык", "Краткое содержание", "Поля", "Поле", "Значение", "Ответы", "В документе не найдено.", "Проверьте",
+           "Цитаты НЕ сверены с документом (нет текстового слоя). Важные значения проверьте вручную."),
+}
+
+
+def report(o: Outcome, lang: str | None = None) -> str:
+    """Readable markdown for the user, headings in fa/de/ru/en (default en)."""
+    L = LABELS.get((lang or "en").lower()[:2], LABELS["en"])
     r = o.result
-    lines = [f"# {r.doc_type}", f"Language: {r.language}", "", "## Summary", r.summary, ""]
+    lines = [f"# {r.doc_type}", f"{L[0]}: {r.language}", "", f"## {L[1]}", r.summary, ""]
     if r.fields:
-        lines += ["## Fields", "", "| Field | Value |", "|---|---|"]
+        lines += [f"## {L[2]}", "", f"| {L[3]} | {L[4]} |", "|---|---|"]
         lines += [f"| {i.name} | {i.value.replace('|', '/')} |" for i in r.fields]
         lines.append("")
     if r.answers:
-        lines.append("## Answers")
+        lines.append(f"## {L[5]}")
         for n, a in enumerate(r.answers, 1):
-            lines.append(f"{n}. **{a.question}**  \n   {a.answer if a.found else 'Not found in the document.'}")
+            lines.append(f"{n}. **{a.question}**  \n   {a.answer if a.found else L[6]}")
         lines.append("")
     warns = list(r.warnings)
     if not o.grounded:
-        warns.append("Quotes were NOT checked against the document (no text layer). Verify important values by eye.")
+        warns.append(L[8])
     if warns:
-        lines += ["## Check these"] + [f"- {w}" for w in warns]
+        lines += [f"## {L[7]}"] + [f"- {w}" for w in warns]
     return "\n".join(lines)

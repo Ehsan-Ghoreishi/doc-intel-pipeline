@@ -332,3 +332,10 @@ def test_universal_image_only_is_not_grounded_and_media_type():
     o = ask("", [b"\xff\xd8\xffabc"], NS(messages=NS(create=create)), fields=["total"])
     assert o.error is None and o.grounded is False and seen["c"][1]["source"]["media_type"] == "image/jpeg"
     assert "NOT checked" in report(o)
+
+
+def test_universal_report_is_localized():
+    from docintel.universal import DocResult, Outcome, report
+    r = DocResult.model_validate(_uni_payload())
+    o = Outcome(result=r, grounded=False)
+    assert "خلاصه" in report(o, "fa") and "Zusammenfassung" in report(o, "de") and "## Summary" in report(o, None)
