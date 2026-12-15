@@ -35,3 +35,10 @@ The scripts refuse `--split test` without `--allow-test`, so the test split cann
 - Cost of this check: about 0.2 USD.
 
 Day 8 conclusion: B works end to end with the same prompt, schema and checks. The real comparison is Day 9 on the 10 test contracts.
+
+## Day 9 evaluation setup
+`src/docintel/evaluate.py`, `scripts/evaluate.py`. Presence P/R/F1 and strict value P/R/F1 per field, micro-average, 95% Wilson
+interval on recall, error list for Day 10. Party names: lowercase, punctuation and company suffixes removed, "f/k/a ..." dropped,
+set equality, plus an optional alias table `evals/aliases.json`. governing_law: normalized, containment allowed ("New York" = "State of New York").
+Test subset positives (gold): parties 10, agreement_date 10, effective_date 10, governing_law 9, expiration_date 7, termination_for_convenience 6,
+non_compete 4, renewal_term 2, renewal_notice_period 2, liability_cap 1. Fields with 1 to 2 positives cannot be judged on 10 contracts.
