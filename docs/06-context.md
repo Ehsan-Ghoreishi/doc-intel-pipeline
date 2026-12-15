@@ -14,12 +14,17 @@ Risk: a clause sits outside every keyword window -> model says present=false. Me
 
 ## Experiment
 
-Same 10 dev contracts longer than 60k chars (they are 72% of dev cost):
+The 10 dev contracts longer than 60k chars are 72% of dev cost. Baseline = the existing `a_v3_dev` run (no new cost).
 
-    uv run python scripts/run_pipeline_a.py --split dev --only-longer 60000 --prompt a_v3 --run a_v3_long
-    uv run python scripts/run_pipeline_a.py --split dev --only-longer 60000 --prompt a_v4 --run a_v4_long
+Step 1, glossary + context selection together (about 0.55 USD):
+
     uv run python scripts/run_pipeline_a.py --split dev --only-longer 60000 --prompt a_v4 --context-chars 60000 --run a_v4_ctx_long
-    uv run python scripts/compare_runs.py a_v3_long a_v4_long
+    uv run python scripts/compare_runs.py a_v3_dev a_v4_ctx_long
+
+Step 2, only if step 1 shows differences, to separate the two effects (about 1.0 USD):
+
+    uv run python scripts/run_pipeline_a.py --split dev --only-longer 60000 --prompt a_v4 --run a_v4_long
+    uv run python scripts/compare_runs.py a_v3_dev a_v4_long
     uv run python scripts/compare_runs.py a_v4_long a_v4_ctx_long
 
 (Results: to be filled in.)
