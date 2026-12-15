@@ -22,7 +22,7 @@ _SUFFIX = {"inc", "incorporated", "corp", "corporation", "co", "company", "llc",
 
 
 def _tokens(s: str) -> list[str]:
-    s = re.sub(r"\b(f/k/a|a/k/a|formerly|d/b/a)\b.*", "", s.lower())     # "X f/k/a Y" -> "X"
+    s = re.sub(r"\b(f/k/a|a/k/a|formerly|d/b/a|dba)\b.*", "", s.lower())     # "X f/k/a Y" -> "X"
     return [t for t in re.sub(r"[^a-z0-9]+", " ", s).split() if t not in _SUFFIX]
 
 
@@ -82,15 +82,15 @@ def score(ids: list[str], run: str, aliases: dict[str, str] | None = None, runs_
                 else:
                     c[k]["vfp"] += 1
                     c[k]["vfn"] += 1
-                    errors.append((cid, k, "wrong value", g["value"], p["value"]))
+                    errors.append((cid, k, "wrong value", g["value"], p["value"], g.get("note"), p.get("quote")))
             elif pp:
                 c[k]["fp"] += 1
                 c[k]["vfp"] += 1
-                errors.append((cid, k, "extra (gold absent)", None, p["value"]))
+                errors.append((cid, k, "extra (gold absent)", None, p["value"], g.get("note"), p.get("quote")))
             elif gp:
                 c[k]["fn"] += 1
                 c[k]["vfn"] += 1
-                errors.append((cid, k, "missed", g["value"], None))
+                errors.append((cid, k, "missed", g["value"], None, g.get("note"), g.get("quote")))
     return {"fields": c, "errors": errors, "failed": failed}
 
 

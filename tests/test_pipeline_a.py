@@ -237,6 +237,7 @@ def test_value_matching_rules():
     assert not values_match("parties", ["ACME, Inc."], ["ACME Inc", "Beta LLC"])
     assert values_match("parties", ["Glu Mobile, Inc. f/k/a Sorrent, Inc."], ["Glu Mobile Inc"])
     assert values_match("parties", ["Sanofi"], ["Aventis"], {"aventis": "sanofi"})
+    assert values_match("parties", ["B C Marketing Concepts Inc."], ["B C Marketing Concepts Inc., dba Full Sail Brewing Company"])
     assert values_match("governing_law", "New York", "State of New York")
     assert not values_match("governing_law", "New York", "New Jersey")
     assert values_match("expiration_date", "2025-01-02", "2025-01-02") and not values_match("expiration_date", None, "2025-01-02")

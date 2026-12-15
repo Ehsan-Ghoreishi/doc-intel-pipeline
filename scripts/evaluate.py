@@ -64,8 +64,9 @@ for mode, (a, b, c_) in (("PRESENCE (is the field found?)", ("tp", "fp", "fn")),
 lines.append("### Errors (for Day 10 error analysis)\n")
 for r in args.runs:
     lines.append(f"**{r}**\n")
-    for cid, k, kind, g, p in res[r]["errors"]:
-        lines.append(f"- {cid[:50]} | {k} | {kind} | gold={json.dumps(g, ensure_ascii=False)[:90]} | pred={json.dumps(p, ensure_ascii=False)[:90]}")
+    for cid, k, kind, g, p, note, quote in res[r]["errors"]:
+        lines.append(f"- {cid[:50]} | {k} | {kind} | gold={json.dumps(g, ensure_ascii=False)[:120]} | pred={json.dumps(p, ensure_ascii=False)[:120]}")
+        lines.append(f"    gold note: {note} | {'gold' if kind == 'missed' else 'pred'} quote: {(quote or '')[:200]}")
     lines.append("")
 text = "\n".join(lines)
 print(text)
