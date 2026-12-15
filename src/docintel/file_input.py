@@ -1,0 +1,29 @@
+"""Load an arbitrary file (txt or pdf) for pipeline A (text) or B (page images)."""
+from __future__ import annotations
+
+from pathlib import Path
+
+from .render import MAX_PAGES, render_pages
+
+
+def load_document(path: str, mode: str = "text") -> tuple[str, list[bytes] | None, list[str]]:
+    """Return (text, pages, warnings). text is the grounding reference (may be empty for scans)."""
+    p = Path(path)
+    warnings: list[str] = []
+    if p.suffix.lower() == ".pdf":
+        import pymupdf
+
+        doc = pymupdf.open(p)
+        text = "\n\n".join(page.get_text() for page in doc)
+        pages = None
+        if mode == "image":
+            pages = [page.get_pixmap(dpi=140).tobytes("png") for page in doc]
+        if len(text.strip()) < 50 * max(1, len(doc)):
+            warnings.append("PDF has little or no text layer (scan?). Text mode will fail; use --mode image. "
+                            "Grounding is skipped when there is no text.")
+        if len(doc) > MAX_PAGES and mode == "image":
+            warnings.append(f"{len(doc)} pages exceeds the {MAX_PAGES}-page limit per request.")
+        return text, pages, warnings
+    text = p.read_text(errors="replace")
+    pages = render_pages(text) if mode == "image" else None
+    return text, pages, warnings

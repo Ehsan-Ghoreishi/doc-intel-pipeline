@@ -48,3 +48,10 @@ Cost: about 6 USD in API calls for the whole project (dev runs, long-context and
 ## Repository map
 `src/docintel/` schema, grounding, pipeline A/B, context selection, renderer, evaluator. `prompts/` a_v1 to a_v4 (a_v3 is final).
 `gold/` 40 labeled contracts. `evals/` synthetic duration cases, test subset. `docs/` one note per day.
+
+## Run on your own file
+```bash
+uv run python scripts/extract_file.py my_contract.pdf              # PDF with text layer, or .txt
+uv run python scripts/extract_file.py my_scan.pdf --mode image     # scanned PDF, page images
+```
+The file is sent to the Anthropic API; do not use confidential documents. The schema and prompt are contract-specific (10 fields); another document type needs its own schema (`src/docintel/schema.py`), prompt (`prompts/`) and gold labels.

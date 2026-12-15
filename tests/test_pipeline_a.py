@@ -243,3 +243,21 @@ def test_value_matching_rules():
     assert values_match("expiration_date", "2025-01-02", "2025-01-02") and not values_match("expiration_date", None, "2025-01-02")
     lo, hi = wilson(1, 2)
     assert 0 < lo < 0.5 < hi < 1
+
+
+def test_load_document_pdf_text_and_images(tmp_path):
+    import pytest
+    pymupdf = pytest.importorskip("pymupdf")
+    from docintel.file_input import load_document
+    doc = pymupdf.open()
+    pg = doc.new_page()
+    pg.insert_text((72, 72), "This Agreement is made between Alpha Corp and Beta Inc. " * 3, fontsize=10)
+    f = tmp_path / "x.pdf"
+    doc.save(f)
+    text, pages, warn = load_document(str(f), "text")
+    assert "Alpha Corp" in text and pages is None
+    text, pages, warn = load_document(str(f), "image")
+    assert len(pages) == 1 and pages[0][:4] == b"\x89PNG"
+    t = tmp_path / "y.txt"
+    t.write_text("plain text contract")
+    assert load_document(str(t))[0] == "plain text contract"
