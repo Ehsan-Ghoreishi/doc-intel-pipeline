@@ -24,4 +24,14 @@ The scripts refuse `--split test` without `--allow-test`, so the test split cann
     uv run python scripts/compare_runs.py a_v3_dev b_dev5
     uv run python scripts/check_grounding.py b_dev5 --show
 
-(Results: to be filled in.)
+### Result (5 dev contracts, all <= 40k chars; B vs the a_v3 text run)
+- 5/5 parsed, 0 retries, 0 dropped fields, 0 ungrounded quotes in 25 present fields (no reading errors on clean pages).
+- Input tokens 47,844 (A) vs 73,604 (B): B costs about 1.5x on these contracts.
+- Fields that differ: 3 of 50. effective_date (Prolong): A present with null value, B present=false. parties (Prolong): same names, different capitalization
+  ("SABCO RACING, INC." as printed vs "Sabco Racing, Inc."); parties (Glu Mobile): A lists Twentieth Century Fox Film Corporation as a party, B does not.
+  The sentence says Fox Mobile acts "as Administrator for Twentieth Century Fox Film Corporation (Trademark Licensor)": whether the principal is a party is a rule question,
+  not an error of either pipeline; both answers are defensible. Kept for Day 10.
+- Rough agreement with CUAD presence: A 45/50, B 46/50. 5 small contracts: no evidence of a difference between the pipelines, in either direction.
+- Cost of this check: about 0.2 USD.
+
+Day 8 conclusion: B works end to end with the same prompt, schema and checks. The real comparison is Day 9 on the 10 test contracts.
