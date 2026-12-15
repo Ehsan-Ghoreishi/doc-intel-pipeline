@@ -1,0 +1,53 @@
+{
+ "contract_id": "ThriventVariableInsuranceAccountB_20190701_N-6_EX-99.D(IV)_11720968_EX-99.D(IV)_Endorsement Agreement",
+ "parties": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "agreement_date": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "effective_date": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "expiration_date": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "renewal_term": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "governing_law": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "termination_for_convenience": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "renewal_notice_period": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "liability_cap": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "non_compete": {
+  "present": null,
+  "value": null,
+  "quote": null
+ }
+}

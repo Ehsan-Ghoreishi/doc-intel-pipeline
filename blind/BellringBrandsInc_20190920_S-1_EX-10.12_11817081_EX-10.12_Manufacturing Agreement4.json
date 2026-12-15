@@ -1,0 +1,53 @@
+{
+ "contract_id": "BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement4",
+ "parties": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "agreement_date": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "effective_date": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "expiration_date": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "renewal_term": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "governing_law": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "termination_for_convenience": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "renewal_notice_period": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "liability_cap": {
+  "present": null,
+  "value": null,
+  "quote": null
+ },
+ "non_compete": {
+  "present": null,
+  "value": null,
+  "quote": null
+ }
+}
