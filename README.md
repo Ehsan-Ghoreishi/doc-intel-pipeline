@@ -55,3 +55,13 @@ uv run python scripts/extract_file.py my_contract.pdf              # PDF with te
 uv run python scripts/extract_file.py my_scan.pdf --mode image     # scanned PDF, page images
 ```
 The file is sent to the Anthropic API; do not use confidential documents. The schema and prompt are contract-specific (10 fields); another document type needs its own schema (`src/docintel/schema.py`), prompt (`prompts/`) and gold labels.
+
+## Try it on messy input
+```bash
+# 1. messy text: a raw EDGAR contract (page numbers, "-----" lines inside sentences)
+uv run python scripts/extract_file.py "data/contracts/<id>.txt"
+# 2. messy scan: make a degraded image-only PDF (rotation, blur, noise, uneven light), then read it as images
+uv run python scripts/make_messy.py "data/contracts/<id>.txt" messy.pdf --pages 4
+uv run python scripts/extract_file.py messy.pdf --mode image
+```
+The degradation is simulated; real scans were not evaluated.
