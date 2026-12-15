@@ -402,3 +402,24 @@ def test_pdf_large_image_counts_as_overlay(tmp_path):
     f2 = tmp_path / "scan.pdf"
     doc.save(f2)
     assert pdf_overlays(str(f2)) == 1
+
+
+def test_pdf_many_small_images_count_as_overlay(tmp_path):
+    import pytest
+    pymupdf = pytest.importorskip("pymupdf")
+    from docintel.file_input import pdf_overlays
+    pix = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 60, 20), False)
+    pix.clear_with(0)
+    doc = pymupdf.open()
+    pg = doc.new_page()
+    pg.insert_text((72, 72), "text", fontsize=10)
+    for k in range(3):
+        pg.insert_image(pymupdf.Rect(72, 100 + 30 * k, 132, 120 + 30 * k), pixmap=pix)
+    f = tmp_path / "few.pdf"
+    doc.save(f)
+    assert pdf_overlays(str(f)) == 0
+    for k in range(3, 5):
+        pg.insert_image(pymupdf.Rect(72, 100 + 30 * k, 132, 120 + 30 * k), pixmap=pix)
+    f2 = tmp_path / "many.pdf"
+    doc.save(f2)
+    assert pdf_overlays(str(f2)) == 5

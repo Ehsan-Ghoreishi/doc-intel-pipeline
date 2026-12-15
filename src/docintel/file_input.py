@@ -11,15 +11,20 @@ def pdf_overlays(path: str) -> int:
     These are not part of the text layer, so text mode cannot see them."""
     import pymupdf
 
-    n = 0
+    n = small = 0
     with pymupdf.open(path) as doc:
         for page in doc:
             n += sum(1 for a in page.annots() if a.type[1] not in ("Popup", "Link"))
             n += sum(1 for w in (page.widgets() or []) if str(w.field_value or "").strip())
             area = page.rect.width * page.rect.height
             # a large embedded picture (scan, flattened handwriting) is invisible to the text layer; logos are small
-            n += sum(1 for im in page.get_image_info() if pymupdf.Rect(im["bbox"]).get_area() > 0.15 * area)
-    return n
+            for im in page.get_image_info():
+                if pymupdf.Rect(im["bbox"]).get_area() > 0.15 * area:
+                    n += 1
+                else:
+                    small += 1
+    # many small pictures are typically handwriting or stamps pasted onto a form (a logo or two is normal)
+    return n + (small if small >= 4 else 0)
 
 
 def load_document(path: str, mode: str = "text") -> tuple[str, list[bytes] | None, list[str]]:
