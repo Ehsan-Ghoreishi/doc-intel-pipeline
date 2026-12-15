@@ -52,3 +52,20 @@ for k in keys:
         tot[r] += ok
     print(f"{k:30s} {row[a]:>18d} {row[b]:>18d}")
 print(f"{'total (of ' + str(n * len(keys)) + ')':30s} {tot[a]:>18d} {tot[b]:>18d}")
+
+# Same agreement total, split by contract size, to separate prompt effect (unshortened) from selector effect.
+if len(sys.argv) > 3:
+    cut = int(sys.argv[3])
+    small = [c for c in ids if Path(f"data/contracts/{c}.txt").stat().st_size <= cut]
+    large = [c for c in ids if c not in small]
+    for name, grp in ((f"<= {cut} chars (unshortened, prompt effect only)", small), (f"> {cut} chars (shortened)", large)):
+        print(f"\n{name}: {len(grp)} contracts, max {len(grp) * len(keys)}")
+        for r in (a, b):
+            ok = 0
+            for cid in grp:
+                x = json.load(open(Path("runs", r, f"{cid}.json")))
+                if x["error"]:
+                    continue
+                spans = json.load(open(f"data/spans/{cid}.json"))
+                ok += sum(x["parsed"][k]["present"] == bool(spans.get(k, [])) for k in keys)
+            print(f"  {r:22s} {ok}")

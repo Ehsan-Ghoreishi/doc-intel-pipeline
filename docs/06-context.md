@@ -61,3 +61,7 @@ Cause not yet isolated: the glossary, the closing paragraph about omitted text, 
 
 Status: a_v3 stays the default prompt. a_v4 and the selector are not adopted until a differences-vs-CUAD comparison
 (`compare_runs.py` now prints it, free) shows they do not lose fields.
+
+Agreement with CUAD presence on the same 10 contracts (rough; CUAD rules differ from ours): a_v3 94/100, a_v4 + selector 85/100.
+Largest drops: termination_for_convenience 10 -> 7, effective_date, expiration_date and governing_law 10 -> 8.
+Decision: a_v4 and the selector are rejected for now; a_v3 stays the default.
