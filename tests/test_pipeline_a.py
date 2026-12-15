@@ -189,7 +189,7 @@ def test_pages_sent_as_image_blocks_and_grounding_uses_text():
         seen["content"] = kw["messages"][0]["content"]
         return NS(usage=NS(input_tokens=10, output_tokens=5), stop_reason="end_turn",
                   content=[NS(type="text", text=json.dumps(with_party()))])
-    r = extract("c1", SRC, NS(messages=NS(create=create)), ground=True, pages=[b"\x89PNGfake1", b"\x89PNGfake2"])
+    r = extract("c1", SRC, NS(messages=NS(create=create)), ground=True, pages=[b"\x89PNG\r\n\x1a\nfake1", b"\x89PNG\r\n\x1a\nfake2"])
     kinds = [b["type"] for b in seen["content"]]
     assert kinds.count("image") == 2 and kinds[-1] == "text" and "<contract>" not in json.dumps(seen["content"])
     assert r.error is None and r.dropped == {}
@@ -276,3 +276,59 @@ def test_load_document_docx(tmp_path):
     d.save(f)
     text, pages, warn = load_document(str(f), "text")
     assert "laws of Ohio" in text and "Term | two years" in text and pages is None
+
+
+# ---- universal mode ----
+def _uni_payload(**over):
+    d = {"doc_type": "Invoice", "language": "Persian", "summary": "s",
+         "fields": [{"name": "total", "value": "189,640,000", "quote": "مبلغ قابل پرداخت: ۱۸۹٬۶۴۰٬۰۰۰ ریال"}],
+         "answers": [{"question": "q", "answer": "a", "found": True, "quote": "ضمانت تعویض"}], "warnings": []}
+    d.update(over)
+    return d
+
+
+def test_universal_normalization_persian_variants():
+    from docintel.universal import norm, in_source
+    src = norm("پرداخت حداکثر تا ۱۰ روز؛ می\u200cخواهم  كتاب  ي")
+    assert in_source("پرداخت حداکثر تا 10 روز", src)          # Persian digits vs ASCII
+    assert in_source("میخواهم", src)                           # ZWNJ ignored
+    assert in_source("کتاب", src)                              # Arabic kaf vs Persian kaf
+    assert not in_source("پرداخت حداکثر تا 20 روز", src)
+    assert in_source("Zahlung ... Monatsende", norm("Die Zahlung erfolgt zum Monatsende."))   # ellipsis fragments
+    assert in_source("Строка", norm("СТРОКА документа"))        # casefold, Cyrillic
+
+
+def test_universal_ask_retries_then_drops():
+    from docintel.universal import ask
+    src = "مبلغ قابل پرداخت: ۱۸۹٬۶۴۰٬۰۰۰ ریال\nگارانتی: ۱۲ ماه ضمانت تعویض"
+    calls = []
+
+    def create(**kw):
+        calls.append(kw["messages"])
+        p = _uni_payload() if len(calls) == 2 else _uni_payload(answers=[{"question": "q", "answer": "a", "found": True, "quote": "invented"}])
+        return NS(usage=NS(input_tokens=5, output_tokens=2), stop_reason="end_turn",
+                  content=[NS(type="text", text=json.dumps(p))])
+    o = ask(src, None, NS(messages=NS(create=create)), questions=["q"], lang="fa")
+    assert o.error is None and o.attempts == 2 and o.dropped == {} and o.grounded
+    assert "answer:0" in calls[1][-1]["content"]
+
+    def always_bad(**kw):
+        return NS(usage=NS(input_tokens=5, output_tokens=2), stop_reason="end_turn",
+                  content=[NS(type="text", text=json.dumps(_uni_payload(answers=[{"question": "q", "answer": "a", "found": True, "quote": "invented"}])))])
+    o = ask(src, None, NS(messages=NS(create=always_bad)), questions=["q"])
+    assert "answer:0" in o.dropped and o.result.answers[0].found is False and o.result.warnings
+
+
+def test_universal_image_only_is_not_grounded_and_media_type():
+    from docintel.render import media_type
+    from docintel.universal import ask, report
+    assert media_type(b"\xff\xd8\xff\xe0xxxx") == "image/jpeg" and media_type(b"\x89PNG\r\n\x1a\nxx") == "image/png"
+    seen = {}
+
+    def create(**kw):
+        seen["c"] = kw["messages"][0]["content"]
+        return NS(usage=NS(input_tokens=5, output_tokens=2), stop_reason="end_turn",
+                  content=[NS(type="text", text=json.dumps(_uni_payload()))])
+    o = ask("", [b"\xff\xd8\xffabc"], NS(messages=NS(create=create)), fields=["total"])
+    assert o.error is None and o.grounded is False and seen["c"][1]["source"]["media_type"] == "image/jpeg"
+    assert "NOT checked" in report(o)

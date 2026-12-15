@@ -24,6 +24,12 @@ def load_document(path: str, mode: str = "text") -> tuple[str, list[bytes] | Non
         if len(doc) > MAX_PAGES and mode == "image":
             warnings.append(f"{len(doc)} pages exceeds the {MAX_PAGES}-page limit per request.")
         return text, pages, warnings
+    if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp", ".gif"):
+        data = p.read_bytes()
+        if len(data) > 5_000_000:
+            warnings.append("Image is larger than 5 MB (API limit per image); reduce its size.")
+        warnings.append("Image file: no text layer, so quotes cannot be checked against the document.")
+        return "", [data], warnings
     if p.suffix.lower() == ".docx":
         import docx
 

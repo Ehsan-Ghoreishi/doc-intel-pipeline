@@ -12,7 +12,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from .context import select_context
-from .render import MAX_PAGES
+from .render import MAX_PAGES, media_type
 from .grounding import check_grounding, drop_fields, feedback_message
 from .schema import ContractExtraction
 
@@ -46,7 +46,7 @@ def build_image_messages(pages: list[bytes]) -> list[dict]:
     blocks: list[dict] = []
     for i, png in enumerate(pages, 1):
         blocks.append({"type": "text", "text": f"Page {i} of {len(pages)}"})
-        blocks.append({"type": "image", "source": {"type": "base64", "media_type": "image/png",
+        blocks.append({"type": "image", "source": {"type": "base64", "media_type": media_type(png),
                                                    "data": base64.b64encode(png).decode()}})
     blocks.append({"type": "text", "text": IMAGE_INSTRUCTION})
     return [{"role": "user", "content": blocks}]

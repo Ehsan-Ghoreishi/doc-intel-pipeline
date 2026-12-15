@@ -70,3 +70,14 @@ uv run python scripts/make_messy.py "data/contracts/<id>.txt" messy.pdf --pages 
 uv run python scripts/extract_file.py messy.pdf --mode image
 ```
 The degradation is simulated; real scans were not evaluated.
+
+## Universal mode: any document, any language
+```bash
+uv run python scripts/ask_doc.py inbox/doc.pdf --lang fa
+uv run python scripts/ask_doc.py inbox/doc.pdf --fields "seller, buyer, total, due date"
+uv run python scripts/ask_doc.py inbox/scan.jpg --ask "When must I pay?" --ask "Who signs?" --lang de --out out/result.json
+```
+Takes pdf, docx, txt, png, jpg, webp, gif in any language. Returns clean JSON plus a readable report (summary, fields, answers, "check these" list).
+Every quote is checked against the document (normalizing Persian/Arabic digits and letter variants, ZWNJ, Arabic presentation forms); unverifiable items are removed.
+Scans, photos and Arabic-script PDFs are read as images, where quotes cannot be checked and the report says so.
+Not evaluated: unlike the contract pipeline this mode has no gold labels or precision/recall. Sample files in `samples/` (Persian invoice, German lease, Russian contract).

@@ -50,3 +50,16 @@ def render_pages(text: str, dpi: int = 140) -> list[bytes]:
         out.append(page.get_pixmap(dpi=dpi).tobytes("png"))
         doc.close()
     return out
+
+
+def media_type(data: bytes) -> str:
+    """Image media type from magic bytes (the API accepts png, jpeg, gif, webp)."""
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return "image/png"
+    if data[:3] == b"\xff\xd8\xff":
+        return "image/jpeg"
+    if data[:4] == b"GIF8":
+        return "image/gif"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    raise ValueError("unsupported image type (use png, jpeg, gif or webp)")
