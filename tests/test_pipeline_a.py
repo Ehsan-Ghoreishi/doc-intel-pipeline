@@ -61,3 +61,29 @@ def test_api_error_is_captured():
 def test_too_long_skipped():
     r = extract("c1", "x" * 10, fake_client(good()), max_chars=5)
     assert r.error.startswith("too_long")
+
+
+def test_context_selection_short_text_unchanged():
+    from docintel.context import select_context
+    t = "short contract text"
+    out, info = select_context(t, max_chars=1000)
+    assert out == t and info["selected"] is False
+
+
+def test_context_selection_long_text_keeps_head_tail_and_keywords():
+    from docintel.context import select_context
+    filler = "lorem ipsum dolor sit amet " * 4000
+    t = ("START parties here. " + filler + "This Agreement shall renew for one year terms. "
+         + filler + "Governed by the laws of the State of Ohio. END")
+    out, info = select_context(t, max_chars=30_000)
+    assert info["selected"] and len(out) < len(t)
+    assert "START parties" in out and "END" in out
+    assert "shall renew for one year" in out and "State of Ohio" in out
+    assert "characters omitted" in out
+    assert info["kept_chars"] <= 30_000
+
+
+def test_extract_with_context_records_chars():
+    big = "x " * 100_000
+    r = extract("c1", big, fake_client(good()), context_chars=20_000)
+    assert r.error is None and r.usage["selected"] is True and r.usage["kept_chars"] <= 20_000

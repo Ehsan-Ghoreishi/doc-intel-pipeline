@@ -11,6 +11,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from .context import select_context
 from .schema import ContractExtraction
 
 PROMPT_DIR = Path(__file__).resolve().parents[2] / "prompts"
@@ -43,10 +44,14 @@ class Result:
 
 
 def extract(contract_id: str, text: str, client, model: str = DEFAULT_MODEL,
-            prompt_name: str = "a_v1", max_chars: int = 600_000) -> Result:
+            prompt_name: str = "a_v1", max_chars: int = 600_000,
+            context_chars: int | None = None) -> Result:
     system = (PROMPT_DIR / f"{prompt_name}.txt").read_text()
     if len(text) > max_chars:
         return Result(contract_id, error=f"too_long:{len(text)}")
+    ctx = {}
+    if context_chars:
+        text, ctx = select_context(text, max_chars=context_chars)
     try:
         resp = client.messages.create(
             model=model,
@@ -57,7 +62,7 @@ def extract(contract_id: str, text: str, client, model: str = DEFAULT_MODEL,
         )
     except Exception as e:  # network, rate limit, context length
         return Result(contract_id, error=f"api:{type(e).__name__}:{e}")
-    usage = {"input_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens}
+    usage = {"input_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens, **ctx}
     if getattr(resp, "stop_reason", None) in ("refusal", "max_tokens"):
         return Result(contract_id, usage=usage, error=f"stop:{resp.stop_reason}")
     block = next((b for b in resp.content if getattr(b, "type", "") == "text"), None)

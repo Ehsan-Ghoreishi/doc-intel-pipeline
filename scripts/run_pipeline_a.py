@@ -17,12 +17,18 @@ ap.add_argument("--limit", type=int, default=None)
 ap.add_argument("--run", required=True)
 ap.add_argument("--prompt", default="a_v1")
 ap.add_argument("--model", default=DEFAULT_MODEL)
+ap.add_argument("--context-chars", type=int, default=None,
+                help="shorten contracts longer than this many chars (keywords + head + tail)")
+ap.add_argument("--only-longer", type=int, default=None,
+                help="run only contracts longer than this many chars (cheap experiments)")
 args = ap.parse_args()
 
 import anthropic  # imported late so tests do not need it
 
 client = anthropic.Anthropic()
 ids = json.load(open("data/split.json"))[args.split]
+if args.only_longer:
+    ids = [c for c in ids if Path(f"data/contracts/{c}.txt").stat().st_size > args.only_longer]
 if args.limit:
     ids = ids[: args.limit]
 out = Path("runs") / args.run
@@ -36,7 +42,8 @@ for i, cid in enumerate(ids, 1):
         r = json.load(open(path))
     else:
         text = Path(f"data/contracts/{cid}.txt").read_text(errors="replace")
-        res = extract(cid, text, client, model=args.model, prompt_name=args.prompt)
+        res = extract(cid, text, client, model=args.model, prompt_name=args.prompt,
+                      context_chars=args.context_chars)
         r = res.__dict__
         path.write_text(json.dumps(r, indent=2, ensure_ascii=False))
     summary["input_tokens"] += r["usage"].get("input_tokens", 0)
